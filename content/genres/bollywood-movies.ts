@@ -1,0 +1,105 @@
+import "server-only";
+import type { Figure } from "@/types/game";
+
+/**
+ * Bollywood movies pool. SERVER-ONLY — never import from client components.
+ * Hint ladder: 1 cryptic · 2 era+domain · 3 origin/setting · 4 signature detail (no proper nouns) · 5 near-giveaway.
+ * QA rules: no hint contains the answer's name; aliases cover common spellings/short forms.
+ */
+export const BOLLYWOOD_MOVIES: Figure[] = [
+  {
+    id: "sholay",
+    name: "Sholay",
+    aliases: ["sholey", "sholay 1975"],
+    category: "bollywood-movie",
+    region: "Asia",
+    era: "1975",
+    difficulty: 1,
+    tags: ["action", "classic", "curry-western"],
+    hints: [
+      "I turned friendship, vengeance, and a one-armed man's grudge into a nation's favorite campfire story.",
+      "I am a Hindi film from the mid-1970s, often called a 'curry western'.",
+      "My story unfolds in a fictional rocky village in the Indian heartland, terrorized by bandits.",
+      "Two small-time crooks are hired by a former police officer to capture a dreaded dacoit alive, and one of them woos a chatty tonga driver.",
+      "Amitabh Bachchan and Dharmendra as Jai and Veeru, Gabbar Singh asking 'Kitne aadmi the?' — directed by Ramesh Sippy.",
+    ],
+    bio: "Ramesh Sippy's 1975 action-adventure epic, widely regarded as the greatest and most influential Hindi film ever made.",
+    wiki: "https://en.wikipedia.org/wiki/Sholay",
+  },
+  {
+    id: "dilwale-dulhania-le-jayenge",
+    name: "Dilwale Dulhania Le Jayenge",
+    aliases: ["ddlj", "dilwale dulhaniya le jayenge"],
+    category: "bollywood-movie",
+    region: "Asia",
+    era: "1995",
+    difficulty: 1,
+    tags: ["romance", "classic", "nri"],
+    hints: [
+      "I taught a generation that you don't elope with the bride — you win over her father first.",
+      "I am a Hindi romance from the mid-1990s that redefined the genre for decades.",
+      "My love story begins on a backpacking trip across Europe and ends in the mustard fields of Punjab.",
+      "A strict father drags his daughter back home for an arranged marriage; her lover follows and a famous hand reaches out from a moving train.",
+      "Shah Rukh Khan and Kajol as Raj and Simran — I ran in a Mumbai theatre for over 25 years straight.",
+    ],
+    bio: "Aditya Chopra's 1995 romance starring Shah Rukh Khan and Kajol, the longest-running film in Indian cinema history.",
+    wiki: "https://en.wikipedia.org/wiki/Dilwale_Dulhania_Le_Jayenge",
+  },
+  {
+    id: "lagaan",
+    name: "Lagaan",
+    aliases: ["lagaan 2001", "lagaan once upon a time in india"],
+    category: "bollywood-movie",
+    region: "Asia",
+    era: "2001",
+    difficulty: 2,
+    tags: ["sports", "period", "oscar-nominated"],
+    hints: [
+      "I bet an entire village's future on a game its people had never played.",
+      "I am a Hindi period sports drama released at the turn of the millennium.",
+      "I am set in a drought-stricken village in colonial India during the late 19th century.",
+      "Farmers challenge their British rulers to a bat-and-ball match to escape a crushing triple tax.",
+      "Aamir Khan as Bhuvan, music by A. R. Rahman, and an Oscar nomination for Best Foreign Language Film.",
+    ],
+    bio: "Ashutosh Gowariker's 2001 period sports drama about villagers staking their land tax on a cricket match against British officers.",
+    wiki: "https://en.wikipedia.org/wiki/Lagaan",
+  },
+  {
+    id: "3-idiots",
+    name: "3 Idiots",
+    aliases: ["three idiots", "3 idiots 2009"],
+    category: "bollywood-movie",
+    region: "Asia",
+    era: "2009",
+    difficulty: 1,
+    tags: ["comedy", "drama", "college"],
+    hints: [
+      "I made millions of students chant a two-word mantra against exam pressure.",
+      "I am a Hindi comedy-drama from the late 2000s about the education system.",
+      "Most of my story plays out at a fictional elite engineering college in India, told through a road-trip reunion.",
+      "Two friends search for a missing genius classmate who taught them that chasing excellence beats chasing marks — 'All is well.'",
+      "Aamir Khan as Rancho, directed by Rajkumar Hirani, based loosely on a Chetan Bhagat novel.",
+    ],
+    bio: "Rajkumar Hirani's 2009 comedy-drama satirizing academic pressure in Indian engineering colleges, once the highest-grossing Hindi film ever.",
+    wiki: "https://en.wikipedia.org/wiki/3_Idiots",
+  },
+  {
+    id: "mughal-e-azam",
+    name: "Mughal-e-Azam",
+    aliases: ["mughal e azam", "mughal-e-azam 1960"],
+    category: "bollywood-movie",
+    region: "Asia",
+    era: "1960",
+    difficulty: 3,
+    tags: ["historical", "romance", "epic"],
+    hints: [
+      "I spent more than a decade and a kingdom's ransom to film a love that defied a throne.",
+      "I am a Hindi historical epic from 1960, one of the most expensive Indian films of my time.",
+      "I am set in the royal court of 16th-century Mughal India.",
+      "A crown prince falls for a court dancer, igniting a war with his emperor father; my most famous song was shot in a hall of mirrors.",
+      "Prithviraj Kapoor as Emperor Akbar, Dilip Kumar as Salim, Madhubala as Anarkali — 'Pyar Kiya To Darna Kya'.",
+    ],
+    bio: "K. Asif's 1960 historical epic about Prince Salim's forbidden love for the courtesan Anarkali, a landmark of Indian cinema.",
+    wiki: "https://en.wikipedia.org/wiki/Mughal-e-Azam",
+  },
+];

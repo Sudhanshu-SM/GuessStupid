@@ -1,0 +1,105 @@
+import "server-only";
+import type { Figure } from "@/types/game";
+
+/**
+ * Cartoons & anime pool. SERVER-ONLY — never import from client components.
+ * Hint ladder: 1 cryptic · 2 era+domain · 3 origin/setting · 4 signature detail (no proper nouns) · 5 near-giveaway.
+ * QA rules: no hint contains the answer's name; aliases cover common spellings/short forms.
+ */
+export const CARTOONS_ANIME: Figure[] = [
+  {
+    id: "mickey-mouse",
+    name: "Mickey Mouse",
+    aliases: ["mickey mouse", "mickey", "micky mouse"],
+    category: "cartoon-character",
+    region: "North America",
+    era: "1928–present",
+    difficulty: 1,
+    tags: ["western", "classic", "disney"],
+    hints: [
+      "A whistle on a steamboat made me the most famous face ever drawn.",
+      "I am an animated character who debuted in 1928, at the very dawn of sound cartoons.",
+      "I was created at an American studio and became the smiling mascot of the world's biggest entertainment empire.",
+      "Two perfectly round black ears, red shorts, yellow shoes, white gloves, and a cheerful falsetto giggle.",
+      "Walt Disney's signature creation since Steamboat Willie; my sweetheart shares my surname and my faithful dog is Pluto.",
+    ],
+    bio: "Walt Disney's cheerful cartoon icon who debuted in 1928's 'Steamboat Willie' and became the global mascot of The Walt Disney Company.",
+    wiki: "https://en.wikipedia.org/wiki/Mickey_Mouse",
+  },
+  {
+    id: "doraemon",
+    name: "Doraemon",
+    aliases: ["doraemon", "doremon"],
+    category: "cartoon-character",
+    region: "Asia",
+    era: "1969–present",
+    difficulty: 1,
+    tags: ["anime", "japan", "kids"],
+    hints: [
+      "I came from the future to fix one boy's hopeless present, one gadget at a time.",
+      "I am a manga and anime character created in 1969, a staple of children's television ever since.",
+      "I was manufactured in Japan — in the 22nd century, to be precise — and sent back in time.",
+      "I am a blue, earless robotic cat with a four-dimensional pocket on my belly; I am terrified of mice and adore a sweet red-bean pancake.",
+      "Nobita's gadget-dispensing guardian; the Anywhere Door and Bamboo Copter come from my pocket; my Hindi dub made me a superstar on Indian kids' TV.",
+    ],
+    bio: "The blue robotic cat from the 22nd century created by Fujiko F. Fujio, who travels back in time to help the schoolboy Nobita with futuristic gadgets.",
+    wiki: "https://en.wikipedia.org/wiki/Doraemon_(character)",
+  },
+  {
+    id: "chhota-bheem",
+    name: "Chhota Bheem",
+    aliases: ["chhota bheem", "chota bheem", "bheem", "chhota bhim"],
+    category: "cartoon-character",
+    region: "Asia",
+    era: "2008–present",
+    difficulty: 2,
+    tags: ["indian", "kids", "pogo"],
+    hints: [
+      "I am nine years old and can toss wrestlers twice my size — fuelled entirely by sweets.",
+      "I am an Indian animated character whose television show began in 2008.",
+      "I live in a fictional village kingdom set in an ancient, fairy-tale India.",
+      "One plate of round golden sweets gives me a burst of superhuman strength, which I use to thrash bullies, bandits, and the occasional demon.",
+      "Pogo channel's flagship hero from Dholakpur; my friends are Chutki, Raju, and Jaggu the monkey; laddoos are my power-up.",
+    ],
+    bio: "The laddoo-powered boy hero of Dholakpur and star of Pogo's flagship animated series, India's most successful homegrown cartoon franchise.",
+    wiki: "https://en.wikipedia.org/wiki/Chhota_Bheem",
+  },
+  {
+    id: "naruto-uzumaki",
+    name: "Naruto Uzumaki",
+    aliases: ["naruto uzumaki", "naruto"],
+    category: "cartoon-character",
+    region: "Asia",
+    era: "1999–2017",
+    difficulty: 2,
+    tags: ["anime", "japan", "shonen"],
+    hints: [
+      "The village that shunned me as a monster ended up calling me its greatest protector.",
+      "I am a Japanese manga and anime character whose story ran from 1999 to 2017.",
+      "I am a young ninja from a hidden village in a fictional world inspired by feudal Japan.",
+      "A nine-tailed fox demon is sealed inside me; I dream of becoming my village's leader, live on ramen, and multiply myself with shadow clones.",
+      "Hidden Leaf Village's knucklehead ninja in orange; rival of Sasuke, student of Kakashi; whisker-marked cheeks, 'Believe it!', and I finally became Hokage.",
+    ],
+    bio: "The whisker-cheeked ninja hero of Masashi Kishimoto's manga and anime, who rises from outcast jinchuriki to Hokage of the Hidden Leaf Village.",
+    wiki: "https://en.wikipedia.org/wiki/Naruto_Uzumaki",
+  },
+  {
+    id: "oggy",
+    name: "Oggy",
+    aliases: ["oggy", "oggy the cat"],
+    category: "cartoon-character",
+    region: "Europe",
+    era: "1998–present",
+    difficulty: 3,
+    tags: ["western", "slapstick", "kids"],
+    hints: [
+      "I have spent decades trying to enjoy one quiet day at home, and three tiny intruders have never once allowed it.",
+      "I am the lead of a slapstick TV cartoon that first aired in 1998.",
+      "I come from a French animation studio, though Indian kids adopted me as one of their own on cartoon channels.",
+      "I am a plump blue cat with barely a line of dialogue, locked in an endless war with three cockroaches who raid my fridge and wreck my house.",
+      "My tormentors are named Joey, Dee Dee, and Marky; my cousin is Jack; my show ran on loop on Cartoon Network and Nickelodeon India.",
+    ],
+    bio: "The long-suffering blue cat from the French series 'Oggy and the Cockroaches', whose battles with three pesky roaches made him a staple of Indian kids' TV.",
+    wiki: "https://en.wikipedia.org/wiki/Oggy_and_the_Cockroaches",
+  },
+];

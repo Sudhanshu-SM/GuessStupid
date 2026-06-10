@@ -1,0 +1,105 @@
+import "server-only";
+import type { Figure } from "@/types/game";
+
+/**
+ * Bollywood actors pool. SERVER-ONLY — never import from client components.
+ * Hint ladder: 1 cryptic · 2 era+domain · 3 origin/setting · 4 signature detail (no proper nouns) · 5 near-giveaway.
+ * QA rules: no hint contains the answer's name; aliases cover common spellings/short forms.
+ */
+export const BOLLYWOOD_ACTORS: Figure[] = [
+  {
+    id: "amitabh-bachchan",
+    name: "Amitabh Bachchan",
+    aliases: ["big b", "amitabh", "bachchan"],
+    category: "bollywood-actor",
+    region: "Asia",
+    era: "1942–",
+    difficulty: 1,
+    tags: ["actor", "angry-young-man", "tv-host"],
+    hints: [
+      "Radio rejected my voice; that same baritone later became the most famous sound in Indian cinema.",
+      "I have been a Hindi film actor for over five decades, since the late 1960s.",
+      "I was born in Allahabad, the son of a celebrated Hindi poet, before moving to Bombay to act.",
+      "I defined the 'angry young man' era, survived a near-fatal injury on a film set in 1982, and later hosted India's biggest TV quiz show.",
+      "Star of Sholay, Deewaar, and Don; host of Kaun Banega Crorepati; father of actor Abhishek and father-in-law of Aishwarya Rai.",
+    ],
+    bio: "Legendary Indian actor whose 'angry young man' persona dominated 1970s–80s Hindi cinema, still a towering star and TV host.",
+    wiki: "https://en.wikipedia.org/wiki/Amitabh_Bachchan",
+  },
+  {
+    id: "shah-rukh-khan",
+    name: "Shah Rukh Khan",
+    aliases: ["srk", "shahrukh khan", "king khan"],
+    category: "bollywood-actor",
+    region: "Asia",
+    era: "1965–",
+    difficulty: 1,
+    tags: ["actor", "romance", "producer"],
+    hints: [
+      "With no film family behind me, I came to the city of dreams and ended up owning a piece of its skyline — and its heart.",
+      "I am a Hindi film superstar whose reign began in the early 1990s.",
+      "I was born in Delhi, started on television, then moved to Mumbai where I now live in a famous sea-facing mansion.",
+      "My signature pose is arms spread wide; I played the romantic hero on European trains and in mustard fields, and I co-own a cricket team in Kolkata.",
+      "Star of Dilwale Dulhania Le Jayenge, My Name Is Khan, and Pathaan — they call me King Khan and the 'Baadshah of Bollywood'.",
+    ],
+    bio: "Indian superstar known as the 'King of Bollywood', whose romantic blockbusters made him one of the most famous actors on earth.",
+    wiki: "https://en.wikipedia.org/wiki/Shah_Rukh_Khan",
+  },
+  {
+    id: "madhubala",
+    name: "Madhubala",
+    aliases: ["mumtaz jehan", "madhu bala"],
+    category: "bollywood-actor",
+    region: "Asia",
+    era: "1933–1969",
+    difficulty: 3,
+    tags: ["actress", "golden-age", "classic"],
+    hints: [
+      "They called me the most beautiful face my country's cinema ever framed, but my heart — in every sense — was fragile.",
+      "I was a leading actress of Hindi cinema's golden age, the 1950s.",
+      "I was born in Delhi into poverty and entered Bombay film studios as a child performer.",
+      "A hole in my heart cut my life short at 36; my most iconic role was a defiant court dancer who sang that love fears nothing.",
+      "Anarkali in Mughal-e-Azam, often compared to Marilyn Monroe, and famously almost married Dilip Kumar.",
+    ],
+    bio: "Iconic golden-age Hindi film actress, immortalized as Anarkali in Mughal-e-Azam, who died at 36 from a congenital heart defect.",
+    wiki: "https://en.wikipedia.org/wiki/Madhubala",
+  },
+  {
+    id: "deepika-padukone",
+    name: "Deepika Padukone",
+    aliases: ["deepika", "deepika padukon"],
+    category: "bollywood-actor",
+    region: "Asia",
+    era: "1986–",
+    difficulty: 2,
+    tags: ["actress", "modern", "mental-health-advocate"],
+    hints: [
+      "I traded a shuttlecock for a script and became my generation's highest-paid leading lady.",
+      "I am a Hindi film actress whose stardom began in the late 2000s.",
+      "Born in Copenhagen and raised in Bangalore, I am the daughter of a badminton champion.",
+      "I debuted opposite the industry's reigning king in a reincarnation drama, played warrior queens in lavish period epics, and openly champion mental health awareness.",
+      "Om Shanti Om, Padmaavat, and Pathaan; married to actor Ranveer Singh.",
+    ],
+    bio: "Indian actress and producer, star of Padmaavat and Pathaan, and one of the highest-paid actresses in Indian cinema.",
+    wiki: "https://en.wikipedia.org/wiki/Deepika_Padukone",
+  },
+  {
+    id: "dilip-kumar",
+    name: "Dilip Kumar",
+    aliases: ["yusuf khan", "tragedy king", "dileep kumar"],
+    category: "bollywood-actor",
+    region: "Asia",
+    era: "1922–2021",
+    difficulty: 2,
+    tags: ["actor", "golden-age", "method-acting"],
+    hints: [
+      "I felt my characters' sorrows so deeply that doctors once prescribed me comedies.",
+      "I was a Hindi film actor whose peak ran from the 1940s to the 1960s.",
+      "I was born in Peshawar, in what is now Pakistan, and adopted a screen name when I joined Bombay's studios.",
+      "They crowned me the 'Tragedy King'; I pioneered method acting in Indian cinema decades before the term was fashionable there.",
+      "Prince Salim in Mughal-e-Azam, star of Devdas and Naya Daur — born Yusuf Khan, married to actress Saira Banu.",
+    ],
+    bio: "Revered Indian actor known as the 'Tragedy King', a pioneer of method acting whose career spanned over five decades.",
+    wiki: "https://en.wikipedia.org/wiki/Dilip_Kumar",
+  },
+];

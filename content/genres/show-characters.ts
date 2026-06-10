@@ -1,0 +1,105 @@
+import "server-only";
+import type { Figure } from "@/types/game";
+
+/**
+ * Show characters pool. SERVER-ONLY — never import from client components.
+ * Hint ladder: 1 cryptic · 2 era+domain · 3 origin/setting · 4 signature detail (no proper nouns) · 5 near-giveaway.
+ * QA rules: no hint contains the answer's name; aliases cover common spellings/short forms.
+ */
+export const SHOW_CHARACTERS: Figure[] = [
+  {
+    id: "jethalal-gada",
+    name: "Jethalal Gada",
+    aliases: ["jethalal gada", "jethalal", "jetha", "jethalal champaklal gada"],
+    category: "show-character",
+    region: "Asia",
+    era: "2008–present",
+    difficulty: 1,
+    tags: ["indian-tv", "comedy", "tmkoc"],
+    hints: [
+      "My shop sells electronics, my home runs on chaos, and my troubles always end at my best friend's door.",
+      "I am a comic character on an Indian sitcom that has been airing since 2008.",
+      "I am a Gujarati businessman living in a famous fictional housing society in Mumbai.",
+      "Between a sermonising father, a hopeless son, and a neighbour's wife who makes me blush, I call my writer best friend my personal 'fire brigade'.",
+      "Dilip Joshi plays me in Taarak Mehta Ka Ooltah Chashmah; Daya is my wife; 'Ae pagal aurat!' is my catchphrase.",
+    ],
+    bio: "The bumbling electronics-shop owner of Gokuldham Society and comic heart of 'Taarak Mehta Ka Ooltah Chashmah', played by Dilip Joshi since 2008.",
+    wiki: "https://en.wikipedia.org/wiki/Taarak_Mehta_Ka_Ooltah_Chashmah",
+  },
+  {
+    id: "mr-bean",
+    name: "Mr. Bean",
+    aliases: ["mr bean", "mr. bean", "bean"],
+    category: "show-character",
+    region: "Europe",
+    era: "1990–1995",
+    difficulty: 1,
+    tags: ["british-tv", "comedy", "silent-comedy"],
+    hints: [
+      "I can turn buying a sandwich or sitting an exam into a complete catastrophe — without saying a word.",
+      "I am a British comedy character whose live-action show first aired in 1990.",
+      "I live alone in a London flat, answerable to no one except my teddy bear.",
+      "I barely speak, drive a little lime-green car, and once got dressed for an appointment while driving to it.",
+      "Rowan Atkinson plays me; my best friend is a stuffed bear named Teddy; I later got an animated series and Hollywood films.",
+    ],
+    bio: "Rowan Atkinson's nearly wordless comic creation, a childlike man whose everyday tasks descend into slapstick disaster, beloved worldwide since 1990.",
+    wiki: "https://en.wikipedia.org/wiki/Mr._Bean_(character)",
+  },
+  {
+    id: "sheldon-cooper",
+    name: "Sheldon Cooper",
+    aliases: ["sheldon cooper", "sheldon", "dr sheldon cooper"],
+    category: "show-character",
+    region: "North America",
+    era: "2007–2019",
+    difficulty: 2,
+    tags: ["american-tv", "sitcom", "scientist"],
+    hints: [
+      "The couch has one correct spot, the universe has rules, and both of them are mine.",
+      "I am a sitcom character from an American show that ran from 2007 to 2019.",
+      "Born in East Texas, I moved to Pasadena, California to work in theoretical physics.",
+      "A genius with two doctorates and zero social graces, I knock on doors in threes, refuse to learn to drive, and must announce my sarcasm out loud.",
+      "Jim Parsons won four Emmys playing me on The Big Bang Theory; 'Bazinga!'; a prequel sitcom follows my childhood in Texas.",
+    ],
+    bio: "The brilliant, socially oblivious theoretical physicist of 'The Big Bang Theory', played by Jim Parsons, whose childhood was chronicled in the spin-off 'Young Sheldon'.",
+    wiki: "https://en.wikipedia.org/wiki/Sheldon_Cooper",
+  },
+  {
+    id: "acp-pradyuman",
+    name: "ACP Pradyuman",
+    aliases: ["acp pradyuman", "pradyuman", "acp"],
+    category: "show-character",
+    region: "Asia",
+    era: "1998–2018",
+    difficulty: 2,
+    tags: ["indian-tv", "crime", "cid", "meme"],
+    hints: [
+      "No locked door in this country has survived my team, and no criminal has survived my instincts.",
+      "I am a character from an Indian crime investigation drama that ran from 1998 to 2018.",
+      "I head an elite plain-clothes investigation team based in Mumbai.",
+      "A silver-haired senior officer, I crack every case with dramatic pauses, declare that 'something feels wrong', and order my burly deputy to break down doors.",
+      "Shivaji Satam plays me on Sony's CID; my immortal meme line is 'Daya, darwaza tod do'; Daya and Abhijeet are my trusted officers.",
+    ],
+    bio: "The iconic chief of the crime investigation team in Sony TV's long-running series 'CID', played by Shivaji Satam and immortalised by the 'Daya, darwaza tod do' meme.",
+    wiki: "https://en.wikipedia.org/wiki/CID_(Indian_TV_series)",
+  },
+  {
+    id: "walter-white",
+    name: "Walter White",
+    aliases: ["walter white", "walt", "heisenberg", "walter hartwell white"],
+    category: "show-character",
+    region: "North America",
+    era: "2008–2013",
+    difficulty: 3,
+    tags: ["american-tv", "drama", "antihero"],
+    hints: [
+      "A death sentence from a doctor turned a mild family man into an empire builder.",
+      "I am the central character of an American TV drama that aired from 2008 to 2013.",
+      "My story unfolds in the desert American Southwest, in the state of New Mexico.",
+      "A high-school chemistry teacher diagnosed with cancer, I started cooking something illegal — famously pure, famously blue — to provide for my family.",
+      "Bryan Cranston won four Emmys playing me in Breaking Bad; my alias was borrowed from a German physicist; 'Say my name.'",
+    ],
+    bio: "The chemistry-teacher-turned-drug-kingpin protagonist of 'Breaking Bad', played by Bryan Cranston, widely ranked among the greatest TV characters ever written.",
+    wiki: "https://en.wikipedia.org/wiki/Walter_White_(Breaking_Bad)",
+  },
+];

@@ -1,0 +1,242 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ════════════════════════════════════════════════════════════════════════
+   "COLD CASE" THEME
+   The page is a detective's corkboard in a dark evidence room. Everything
+   decorative is pure CSS (gradients + one inline-SVG noise mask) — no image
+   assets, nothing fetched. Color values come from tailwind.config.ts.
+   ════════════════════════════════════════════════════════════════════════ */
+
+@layer base {
+  body {
+    @apply bg-ink text-parchment antialiased;
+    /* Corkboard under a desk lamp: vignette, cork speckle (two dot grids),
+       a warm lamp glow up top, and the wood-dark base gradient. */
+    background-image:
+      radial-gradient(ellipse 130% 100% at 50% 0%, transparent 40%, rgba(8, 5, 2, 0.55) 100%),
+      radial-gradient(rgba(0, 0, 0, 0.30) 1px, transparent 1.4px),
+      radial-gradient(rgba(255, 226, 170, 0.05) 1px, transparent 1.4px),
+      radial-gradient(900px 420px at 50% -60px, rgba(255, 214, 150, 0.10), transparent 70%),
+      linear-gradient(#2c2012 0%, #19120a 55%, #120c07 100%);
+    background-size: 100% 100%, 6px 6px, 13px 13px, 100% 100%, 100% 100%;
+  }
+}
+
+@layer components {
+  /* ── Paper artifacts ──────────────────────────────────────────────── */
+
+  /* Plain paper sheet: memos, dossiers, modals. */
+  .paper-sheet {
+    position: relative;
+    color: theme("colors.inkwell");
+    background-color: theme("colors.paper");
+    background-image:
+      radial-gradient(140% 90% at 50% 0%, rgba(255, 255, 255, 0.55), transparent 45%),
+      radial-gradient(130% 130% at 92% 112%, rgba(120, 90, 40, 0.20), transparent 55%),
+      radial-gradient(90% 90% at -5% 105%, rgba(120, 90, 40, 0.12), transparent 50%);
+    box-shadow: theme("boxShadow.paper");
+  }
+
+  /* Ruled index card: paper sheet + lined paper + red margin line.
+     Pair text with `leading-[27px]` so it sits on the rules. */
+  .paper-card {
+    position: relative;
+    color: theme("colors.inkwell");
+    background-color: theme("colors.paper");
+    background-image:
+      linear-gradient(
+        to right,
+        transparent 30px,
+        rgba(198, 47, 35, 0.30) 30px,
+        rgba(198, 47, 35, 0.30) 31.5px,
+        transparent 31.5px
+      ),
+      repeating-linear-gradient(
+        transparent,
+        transparent 26px,
+        rgba(42, 32, 20, 0.13) 26px,
+        rgba(42, 32, 20, 0.13) 27px
+      ),
+      radial-gradient(140% 90% at 50% 0%, rgba(255, 255, 255, 0.5), transparent 45%),
+      radial-gradient(130% 130% at 92% 112%, rgba(120, 90, 40, 0.18), transparent 55%);
+    box-shadow: theme("boxShadow.paper");
+  }
+
+  /* ── Board hardware ───────────────────────────────────────────────── */
+
+  /* Red pushpin. Position with `left`/`top` inline (it self-centers on left). */
+  .pushpin {
+    position: absolute;
+    top: -7px;
+    margin-left: -7px;
+    height: 14px;
+    width: 14px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, #ff9183, #c62f23 55%, #7a150c);
+    box-shadow: 0 4px 5px rgba(0, 0, 0, 0.5), inset -1px -2px 3px rgba(0, 0, 0, 0.35);
+  }
+  .pushpin::after {
+    content: "";
+    position: absolute;
+    top: 13px;
+    left: 50%;
+    width: 2px;
+    height: 5px;
+    transform: translateX(-50%);
+    background: linear-gradient(#9aa0a6, transparent);
+  }
+
+  /* Torn strip of masking tape. Rotate/position inline per use. */
+  .tape {
+    position: absolute;
+    height: 22px;
+    width: 88px;
+    background: linear-gradient(rgba(234, 215, 149, 0.92), rgba(216, 194, 122, 0.92));
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    clip-path: polygon(2% 0, 98% 5%, 100% 32%, 97% 100%, 3% 95%, 0 60%);
+  }
+
+  /* The red string connecting evidence pins (an SVG polyline gets this). */
+  .evidence-thread {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    z-index: 0;
+    filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.45));
+  }
+
+  /* ── Rubber stamps ────────────────────────────────────────────────── */
+
+  .stamp {
+    display: inline-block;
+    border: 3px solid currentColor;
+    border-radius: 5px;
+    padding: 0.1em 0.45em;
+    font-family: theme("fontFamily.type");
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: theme("colors.stamp");
+    transform: rotate(-8deg);
+    /* Eroded-ink texture via SVG noise in the alpha channel; falls back to a
+       clean solid stamp wherever masks aren't supported. */
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='90'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='2' seed='7'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='1.8' intercept='-0.28'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='220' height='90' filter='url(%23g)'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='90'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='2' seed='7'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='1.8' intercept='-0.28'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='220' height='90' filter='url(%23g)'/%3E%3C/svg%3E");
+    -webkit-mask-size: cover;
+    mask-size: cover;
+  }
+  .stamp-cold {
+    color: theme("colors.steel");
+  }
+
+  /* Verdict stamp slamming onto the dossier. */
+  .stamp-slam {
+    animation: stamp-slam 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) 0.2s both;
+  }
+
+  /* Redaction bar — decorative censorship for flavor text. */
+  .redacted {
+    background: #1d1812;
+    color: transparent;
+    border-radius: 2px;
+    padding: 0 0.35em;
+    user-select: none;
+    box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.9);
+  }
+
+  /* ── Manila folder tabs (nav) ─────────────────────────────────────── */
+
+  .folder-tab {
+    display: inline-block; /* links are inline by default; transforms need a box */
+    clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%);
+    background: linear-gradient(theme("colors.panel"), #1e150c);
+  }
+  .folder-tab-active {
+    background: linear-gradient(theme("colors.paper"), theme("colors.paper2"));
+    transform: translateY(-2px);
+  }
+}
+
+/* ════════════════════════════ Animations ═══════════════════════════════ */
+
+/* New evidence settling onto the board (also used as a generic reveal). */
+@keyframes hint-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-hint-in {
+  animation: hint-in 0.4s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+
+/* Wrong-guess feedback: quick horizontal shake on the guess box. */
+@keyframes shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: shake 0.45s ease both;
+}
+
+/* Verdict stamp: slams in big, overshoots, settles crooked. */
+@keyframes stamp-slam {
+  0% {
+    opacity: 0;
+    transform: scale(2.6) rotate(-24deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-7deg);
+  }
+  75% {
+    transform: scale(1.05) rotate(-9deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+
+/* Win celebration: paper scraps falling from the top of the viewport. */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-6vh) rotate(0deg);
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(108vh) rotate(var(--confetti-spin, 540deg));
+    opacity: 0;
+  }
+}
+
+.confetti-piece {
+  animation: confetti-fall var(--confetti-duration, 2.6s) ease-in var(--confetti-delay, 0s) both;
+}
+
+/* Accessibility: kill decorative motion for users who opt out. The stamp and
+   cards still render in their final resting state. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-shake,
+  .animate-hint-in,
+  .stamp-slam {
+    animation: none;
+  }
+  .confetti-piece {
+    display: none;
+  }
+}

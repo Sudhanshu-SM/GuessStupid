@@ -1,0 +1,105 @@
+import "server-only";
+import type { Figure } from "@/types/game";
+
+/**
+ * Indian mythology pool. SERVER-ONLY — never import from client components.
+ * Hint ladder: 1 cryptic · 2 era+domain · 3 origin/setting · 4 signature detail (no proper nouns) · 5 near-giveaway.
+ * QA rules: no hint contains the answer's name; aliases cover common spellings/short forms.
+ */
+export const INDIAN_MYTHOLOGY: Figure[] = [
+  {
+    id: "hanuman",
+    name: "Hanuman",
+    aliases: ["hanuman", "bajrangbali", "maruti", "anjaneya"],
+    category: "mythology",
+    region: "Asia",
+    era: "Epic age (Ramayana)",
+    difficulty: 1,
+    tags: ["ramayana", "deity", "devotion"],
+    hints: [
+      "An ocean was a single leap for me, and a mountain a single armful.",
+      "I am a divine hero of the Epic age, celebrated for strength and devotion in an ancient Sanskrit epic.",
+      "I served an exiled prince of Ayodhya and crossed the southern sea to find his abducted queen.",
+      "Unable to tell which herb would save a dying prince, I carried the whole mountain on my palm; tear my chest open and you will find my lord enshrined within.",
+      "Son of the wind god; the mighty monkey deity who set Lanka ablaze with his burning tail; Lord Rama's greatest devotee, worshipped especially on Tuesdays.",
+    ],
+    bio: "The monkey deity of the Ramayana, son of the wind god Vayu, revered as the supreme embodiment of strength, service, and devotion to Lord Rama.",
+    wiki: "https://en.wikipedia.org/wiki/Hanuman",
+  },
+  {
+    id: "arjuna",
+    name: "Arjuna",
+    aliases: ["arjuna", "arjun", "partha", "dhananjaya"],
+    category: "mythology",
+    region: "Asia",
+    era: "Epic age (Mahabharata)",
+    difficulty: 1,
+    tags: ["mahabharata", "warrior", "archer"],
+    hints: [
+      "When my teacher asked what I saw, I saw only the eye of the bird — and that is why you know my name.",
+      "I am a warrior prince of the Epic age, counted the greatest archer of my time.",
+      "I am the third of five royal brothers of Hastinapura, trained in archery from boyhood in ancient India.",
+      "On the morning of the great war I lowered my bow at the sight of my own kin, and my charioteer's counsel to me became sacred scripture.",
+      "Krishna's dearest friend and charioteer's charge; husband of Draupadi; wielder of the Gandiva bow; the Bhagavad Gita was spoken to me at Kurukshetra.",
+    ],
+    bio: "The third Pandava prince of the Mahabharata, peerless archer and recipient of the Bhagavad Gita from Lord Krishna on the battlefield of Kurukshetra.",
+    wiki: "https://en.wikipedia.org/wiki/Arjuna",
+  },
+  {
+    id: "draupadi",
+    name: "Draupadi",
+    aliases: ["draupadi", "panchali", "yajnaseni"],
+    category: "mythology",
+    region: "Asia",
+    era: "Epic age (Mahabharata)",
+    difficulty: 2,
+    tags: ["mahabharata", "queen"],
+    hints: [
+      "I was born of fire, and an empire eventually burned for the dishonour done to me.",
+      "I am a queen of the Epic age, central to India's great epic of a war between cousins.",
+      "I emerged from a sacrificial fire as the daughter of the king of Panchala.",
+      "Staked and lost in a game of dice, I was dragged into open court, where my garment, by divine grace, simply would not end.",
+      "Wife of the five Pandavas; Krishna answered my call for protection in the Kaurava court; I vowed to leave my hair unbound until I was avenged.",
+    ],
+    bio: "The fire-born princess of Panchala and wife of the five Pandavas, whose humiliation in the Kaurava court became a pivotal cause of the Kurukshetra war.",
+    wiki: "https://en.wikipedia.org/wiki/Draupadi",
+  },
+  {
+    id: "karna",
+    name: "Karna",
+    aliases: ["karna", "karn", "radheya", "suryaputra"],
+    category: "mythology",
+    region: "Asia",
+    era: "Epic age (Mahabharata)",
+    difficulty: 2,
+    tags: ["mahabharata", "warrior", "tragic-hero"],
+    hints: [
+      "I was the rightful eldest, yet I lived and died as the outsider.",
+      "I am a tragic warrior of the Epic age, remembered above all for my generosity.",
+      "Born to an unwed princess and set adrift on a river, I was raised by a charioteer's family in ancient India.",
+      "I was born wearing golden armour and earrings fused to my body — and gave even those away when a god came to me disguised as a beggar.",
+      "Secret son of Kunti and the sun god Surya; Duryodhana's most loyal friend; slain by Arjuna at Kurukshetra while freeing my sunken chariot wheel.",
+    ],
+    bio: "The tragic hero of the Mahabharata — eldest son of Kunti and the sun god Surya, raised by a charioteer, famed for his generosity and loyalty to Duryodhana.",
+    wiki: "https://en.wikipedia.org/wiki/Karna",
+  },
+  {
+    id: "eklavya",
+    name: "Eklavya",
+    aliases: ["eklavya", "ekalavya"],
+    category: "mythology",
+    region: "Asia",
+    era: "Epic age (Mahabharata)",
+    difficulty: 3,
+    tags: ["mahabharata", "archer", "guru-dakshina"],
+    hints: [
+      "I became the greatest archer of my age, then gave away the very thing that made me one.",
+      "I am a self-taught archer of the Epic age.",
+      "A prince of a forest tribe in ancient India, I was turned away from the royal princes' school of archery.",
+      "Refused by the master, I practised before a clay statue of him until I surpassed his favourite student — so he claimed my right thumb as his teaching fee.",
+      "I trained before a statue of Dronacharya and offered my thumb as guru dakshina; the Mahabharata remembers me as the symbol of ultimate devotion to one's guru.",
+    ],
+    bio: "The tribal prince of the Mahabharata who taught himself archery before a clay statue of Dronacharya and sacrificed his right thumb as guru dakshina.",
+    wiki: "https://en.wikipedia.org/wiki/Ekalavya",
+  },
+];

@@ -1,0 +1,105 @@
+import "server-only";
+import type { Figure } from "@/types/game";
+
+/**
+ * Hindi songs & singers pool. SERVER-ONLY — never import from client components.
+ * Hint ladder: 1 cryptic · 2 era+domain · 3 origin/setting · 4 signature detail (no proper nouns) · 5 near-giveaway.
+ * QA rules: no hint contains the answer's name; aliases cover common spellings/short forms.
+ */
+export const HINDI_SONGS: Figure[] = [
+  {
+    id: "jai-ho",
+    name: "Jai Ho",
+    aliases: ["jaiho", "jai ho slumdog"],
+    category: "hindi-song",
+    region: "Asia",
+    era: "2008",
+    difficulty: 1,
+    tags: ["india", "bollywood"],
+    hints: [
+      "I took a Mumbai slum story's end credits and turned them into a global dance floor.",
+      "I am a 2000s film song, a fusion of Indian rhythms, Sufi flavour and stadium-sized pop.",
+      "I was composed in a Chennai studio for a British film set in the slums of Mumbai.",
+      "I play over the closing credits as the entire cast breaks into synchronised dance on a railway platform; my two-word title is a victory chant.",
+      "A.R. Rahman composed me for Slumdog Millionaire; I won the 2009 Oscar for Best Original Song, and the Pussycat Dolls covered me.",
+    ],
+    bio: "A.R. Rahman's Oscar-winning song from Slumdog Millionaire (2008), sung by Sukhwinder Singh over the film's famous train-platform dance.",
+    wiki: "https://en.wikipedia.org/wiki/Jai_Ho_(song)",
+  },
+  {
+    id: "lata-mangeshkar",
+    name: "Lata Mangeshkar",
+    aliases: ["lata", "lata ji", "lata mangeshker"],
+    category: "hindi-singer",
+    region: "Asia",
+    era: "1929–2022",
+    difficulty: 1,
+    tags: ["india", "playback"],
+    hints: [
+      "For seven decades, when heroines on screen opened their mouths, the voice that came out was usually mine.",
+      "I was a playback singer whose recording career stretched from the 1940s into the 2010s.",
+      "Born in Indore to a Marathi theatre family, I became the defining female voice of Hindi cinema.",
+      "I recorded tens of thousands of songs in over thirty languages, and one patriotic song of mine famously brought a prime minister to tears.",
+      "The 'Nightingale of India'. 'Lag Jaa Gale', 'Ae Mere Watan Ke Logon', the Bharat Ratna in 2001 — and Asha Bhosle is my younger sister.",
+    ],
+    bio: "Legendary Indian playback singer, the 'Nightingale of India', who recorded songs across eight decades and received the Bharat Ratna in 2001.",
+    wiki: "https://en.wikipedia.org/wiki/Lata_Mangeshkar",
+  },
+  {
+    id: "chaiyya-chaiyya",
+    name: "Chaiyya Chaiyya",
+    aliases: ["chaiya chaiya", "chhaiya chhaiya", "chaiyan chaiyan"],
+    category: "hindi-song",
+    region: "Asia",
+    era: "1998",
+    difficulty: 2,
+    tags: ["india", "bollywood"],
+    hints: [
+      "I made an entire generation want to dance on the roof of a moving train.",
+      "I am a late-1990s Bollywood song built on Sufi poetry and a thumping folk groove.",
+      "I was filmed in the Nilgiri hills of southern India, aboard a heritage mountain railway.",
+      "My entire picturisation unfolds on top of a moving train, the hero and a dancer in a tasselled costume never missing a step.",
+      "Sukhwinder Singh sang me for Mani Ratnam's Dil Se; A.R. Rahman composed me; Shah Rukh Khan and Malaika Arora danced to me on that train roof.",
+    ],
+    bio: "Iconic 1998 song from Dil Se, composed by A.R. Rahman and filmed atop a moving train on the Nilgiri Mountain Railway.",
+    wiki: "https://en.wikipedia.org/wiki/Chaiyya_Chaiyya",
+  },
+  {
+    id: "kishore-kumar",
+    name: "Kishore Kumar",
+    aliases: ["kishore", "kishor kumar", "kishore da"],
+    category: "hindi-singer",
+    region: "Asia",
+    era: "1929–1987",
+    difficulty: 2,
+    tags: ["india", "playback"],
+    hints: [
+      "I never trained in music formally, yet my yodel and my baritone owned the airwaves for three decades.",
+      "I was a playback singer — and actor, director and composer — at my peak from the 1950s to the 1980s.",
+      "Born in Khandwa in central India, I followed my film-star elder brother to Bombay.",
+      "I yodelled mid-song, starred in a beloved comedy about three broke brothers and their old car, and sang for the two biggest superstars of my era.",
+      "The voice of Rajesh Khanna and Amitabh Bachchan — 'Roop Tera Mastana', 'Pal Pal Dil Ke Paas' — and the madcap star of Padosan.",
+    ],
+    bio: "Versatile Indian playback singer and actor whose voice defined Hindi film music for stars like Rajesh Khanna and Amitabh Bachchan.",
+    wiki: "https://en.wikipedia.org/wiki/Kishore_Kumar",
+  },
+  {
+    id: "mere-sapno-ki-rani",
+    name: "Mere Sapno Ki Rani",
+    aliases: ["mere sapnon ki rani", "mere sapno ki raani"],
+    category: "hindi-song",
+    region: "Asia",
+    era: "1969",
+    difficulty: 3,
+    tags: ["india", "bollywood"],
+    hints: [
+      "I am the sound of a wooing from a jeep window, and half a century on, lovers still hum me on hill roads.",
+      "I am a late-1960s Hindi film song from the golden age of romantic playback singing.",
+      "I was picturised in Darjeeling, alongside a famous narrow-gauge toy train winding through the tea hills.",
+      "The hero sings me from an open jeep, keeping pace with a tiny mountain train carrying the heroine, who hides her smile behind a book.",
+      "Kishore Kumar sang me for Rajesh Khanna in Aradhana (1969), serenading Sharmila Tagore; my title asks the queen of my dreams when she will come.",
+    ],
+    bio: "Evergreen 1969 romantic song from Aradhana, sung by Kishore Kumar and picturised on Rajesh Khanna and Sharmila Tagore beside the Darjeeling toy train.",
+    wiki: "https://en.wikipedia.org/wiki/Mere_Sapno_Ki_Rani",
+  },
+];

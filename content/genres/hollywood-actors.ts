@@ -1,0 +1,105 @@
+import "server-only";
+import type { Figure } from "@/types/game";
+
+/**
+ * Hollywood actors pool. SERVER-ONLY — never import from client components.
+ * Hint ladder: 1 cryptic · 2 era+domain · 3 origin/setting · 4 signature detail (no proper nouns) · 5 near-giveaway.
+ * QA rules: no hint contains the answer's name; aliases cover common spellings/short forms.
+ */
+export const HOLLYWOOD_ACTORS: Figure[] = [
+  {
+    id: "tom-cruise",
+    name: "Tom Cruise",
+    aliases: ["tom cruz", "thomas mapother"],
+    category: "hollywood-actor",
+    region: "North America",
+    era: "1962–",
+    difficulty: 1,
+    tags: ["actor", "action", "stunts"],
+    hints: [
+      "Insurance companies dread me; I keep jumping off the world's tallest things for your entertainment.",
+      "I have been an American movie star since the early 1980s.",
+      "I was born in Syracuse, New York, and grew up moving constantly before dropping out to act.",
+      "I famously do my own death-defying stunts — hanging off planes, climbing the world's tallest tower — and I sprint in nearly every film.",
+      "Maverick in Top Gun, Ethan Hunt in Mission: Impossible — one of the last true blockbuster movie stars.",
+    ],
+    bio: "American actor and producer famed for the Mission: Impossible and Top Gun franchises and for performing his own daredevil stunts.",
+    wiki: "https://en.wikipedia.org/wiki/Tom_Cruise",
+  },
+  {
+    id: "leonardo-dicaprio",
+    name: "Leonardo DiCaprio",
+    aliases: ["leo dicaprio", "leonardo di caprio", "leo"],
+    category: "hollywood-actor",
+    region: "North America",
+    era: "1974–",
+    difficulty: 1,
+    tags: ["actor", "oscar-winner", "environmentalist"],
+    hints: [
+      "The internet spent twenty years joking about the one golden statue I couldn't catch — until I finally did.",
+      "I am an American actor whose film career took off in the 1990s.",
+      "I was born and raised in Los Angeles and was named after a Renaissance artist my pregnant mother was admiring in a museum.",
+      "I froze in the Atlantic, invaded people's dreams, and was mauled by a bear before the Academy finally gave me my trophy.",
+      "Jack in Titanic, the dream-thief in Inception, Oscar winner for The Revenant — a frequent Scorsese collaborator and climate activist.",
+    ],
+    bio: "American actor and environmental activist, star of Titanic and Inception, who won the Best Actor Oscar for The Revenant.",
+    wiki: "https://en.wikipedia.org/wiki/Leonardo_DiCaprio",
+  },
+  {
+    id: "meryl-streep",
+    name: "Meryl Streep",
+    aliases: ["meryl strep", "mary louise streep"],
+    category: "hollywood-actor",
+    region: "North America",
+    era: "1949–",
+    difficulty: 2,
+    tags: ["actress", "oscar-winner", "accents"],
+    hints: [
+      "Award shows basically reserve me a seat; no actor has been nominated more often.",
+      "I am an American actress whose screen career began in the late 1970s.",
+      "I was born in New Jersey and trained at the Yale School of Drama before conquering New York theatre.",
+      "Famous for vanishing into any accent — Polish, Danish, British — I hold the record for the most Academy Award acting nominations ever.",
+      "The icy fashion editor in The Devil Wears Prada, the singing mother in Mamma Mia!, Oscar winner for Sophie's Choice and The Iron Lady.",
+    ],
+    bio: "American actress widely regarded as the finest of her generation, holder of a record 21 Academy Award acting nominations.",
+    wiki: "https://en.wikipedia.org/wiki/Meryl_Streep",
+  },
+  {
+    id: "jackie-chan",
+    name: "Jackie Chan",
+    aliases: ["jacky chan", "chan kong-sang"],
+    category: "hollywood-actor",
+    region: "Asia",
+    era: "1954–",
+    difficulty: 2,
+    tags: ["actor", "martial-arts", "comedy"],
+    hints: [
+      "I broke nearly every bone in my body so that fight scenes could make you laugh.",
+      "I am a martial-arts movie star who rose in the 1970s and conquered Hollywood in the 1990s.",
+      "I was born in Hong Kong and trained from age six at a brutal Peking Opera school.",
+      "I do all my own stunts using ladders, chairs, and whatever's lying around, and my end credits famously show the takes that went wrong.",
+      "Drunken Master, Police Story, and the Rush Hour films with Chris Tucker — an honorary Oscar for a lifetime of action comedy.",
+    ],
+    bio: "Hong Kong martial artist and actor whose acrobatic, comedic stunt work in films like Police Story and Rush Hour made him a global icon.",
+    wiki: "https://en.wikipedia.org/wiki/Jackie_Chan",
+  },
+  {
+    id: "audrey-hepburn",
+    name: "Audrey Hepburn",
+    aliases: ["audrey hepbern", "audrey"],
+    category: "hollywood-actor",
+    region: "Europe",
+    era: "1929–1993",
+    difficulty: 3,
+    tags: ["actress", "golden-age", "humanitarian"],
+    hints: [
+      "I survived a wartime famine on tulip bulbs, then became the very picture of elegance.",
+      "I was a film star of Hollywood's golden age, at my peak in the 1950s and 60s.",
+      "Born in Brussels to a Dutch baroness, I endured Nazi occupation in the Netherlands before ballet led me to acting.",
+      "A little black dress, a croissant outside a jeweler's window at dawn, and later a lifetime devoted to the world's children as a UN ambassador.",
+      "A runaway princess in Roman Holiday, Holly Golightly in Breakfast at Tiffany's, Eliza in My Fair Lady — an EGOT-winning style icon.",
+    ],
+    bio: "British actress and humanitarian, star of Roman Holiday and Breakfast at Tiffany's, remembered as a timeless icon of grace.",
+    wiki: "https://en.wikipedia.org/wiki/Audrey_Hepburn",
+  },
+];

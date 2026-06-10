@@ -1,0 +1,105 @@
+import "server-only";
+import type { Figure } from "@/types/game";
+
+/**
+ * Hollywood movies pool. SERVER-ONLY — never import from client components.
+ * Hint ladder: 1 cryptic · 2 era+domain · 3 origin/setting · 4 signature detail (no proper nouns) · 5 near-giveaway.
+ * QA rules: no hint contains the answer's name; aliases cover common spellings/short forms.
+ */
+export const HOLLYWOOD_MOVIES: Figure[] = [
+  {
+    id: "titanic",
+    name: "Titanic",
+    aliases: ["titanic 1997"],
+    category: "hollywood-movie",
+    region: "North America",
+    era: "1997",
+    difficulty: 1,
+    tags: ["romance", "disaster", "oscar-winner"],
+    hints: [
+      "I made the whole world cry over a door that probably had room for two.",
+      "I am a 1990s epic romance and disaster film that swept the Oscars.",
+      "Most of my story takes place in the North Atlantic Ocean on a single voyage from England to America.",
+      "A penniless artist wins his ticket in a card game, sketches a first-class passenger wearing only a necklace, and freezes so she can live.",
+      "Leonardo DiCaprio and Kate Winslet, directed by James Cameron, 'My Heart Will Go On' — the ship sinks.",
+    ],
+    bio: "James Cameron's 1997 epic romance set aboard the doomed 1912 ocean liner, winner of 11 Academy Awards.",
+    wiki: "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+  },
+  {
+    id: "the-dark-knight",
+    name: "The Dark Knight",
+    aliases: ["dark knight", "the dark knight 2008"],
+    category: "hollywood-movie",
+    region: "North America",
+    era: "2008",
+    difficulty: 1,
+    tags: ["superhero", "crime", "thriller"],
+    hints: [
+      "My villain just wanted to watch the world burn — and stole the whole show doing it.",
+      "I am a late-2000s superhero crime thriller, the middle chapter of an acclaimed trilogy.",
+      "I am set in a crime-ridden fictional American metropolis, largely shot in Chicago.",
+      "A masked vigilante faces a scarred anarchist clown who turns the city's white-knight prosecutor into a coin-flipping monster.",
+      "Christopher Nolan directing, Christian Bale in the cowl, and Heath Ledger's posthumous Oscar as the Joker.",
+    ],
+    bio: "Christopher Nolan's 2008 superhero thriller pitting Batman against the Joker, featuring Heath Ledger's Oscar-winning final completed role.",
+    wiki: "https://en.wikipedia.org/wiki/The_Dark_Knight",
+  },
+  {
+    id: "the-godfather",
+    name: "The Godfather",
+    aliases: ["godfather", "the godfather 1972"],
+    category: "hollywood-movie",
+    region: "North America",
+    era: "1972",
+    difficulty: 2,
+    tags: ["crime", "drama", "classic"],
+    hints: [
+      "I made an offer cinema couldn't refuse, and family business was never the same.",
+      "I am a 1970s American crime drama, often ranked among the greatest films ever made.",
+      "My story moves between post-war New York and the villages of Sicily.",
+      "An aging patriarch's reluctant war-hero son is slowly pulled into the family empire; a movie producer wakes up beside a horse's head.",
+      "Marlon Brando and Al Pacino as the Corleones, directed by Francis Ford Coppola, based on Mario Puzo's novel.",
+    ],
+    bio: "Francis Ford Coppola's 1972 crime saga chronicling the Corleone mafia family, winner of the Best Picture Oscar.",
+    wiki: "https://en.wikipedia.org/wiki/The_Godfather",
+  },
+  {
+    id: "jurassic-park",
+    name: "Jurassic Park",
+    aliases: ["jurassic park 1993"],
+    category: "hollywood-movie",
+    region: "North America",
+    era: "1993",
+    difficulty: 1,
+    tags: ["sci-fi", "adventure", "blockbuster"],
+    hints: [
+      "I proved that just because science could, didn't mean it should — life, uh, finds a way.",
+      "I am an early-1990s science-fiction adventure blockbuster that revolutionized visual effects.",
+      "I take place on a remote island theme park off the coast of Costa Rica.",
+      "Scientists clone extinct giant reptiles from blood preserved in amber, and a tour goes very wrong when the power fails.",
+      "Directed by Steven Spielberg from Michael Crichton's novel — T. rex, raptors in the kitchen, and that John Williams theme.",
+    ],
+    bio: "Steven Spielberg's 1993 sci-fi adventure about a theme park of cloned dinosaurs, a landmark in computer-generated effects.",
+    wiki: "https://en.wikipedia.org/wiki/Jurassic_Park_(film)",
+  },
+  {
+    id: "pulp-fiction",
+    name: "Pulp Fiction",
+    aliases: ["pulp fiction 1994"],
+    category: "hollywood-movie",
+    region: "North America",
+    era: "1994",
+    difficulty: 3,
+    tags: ["crime", "cult-classic", "nonlinear"],
+    hints: [
+      "I told my story out of order and made a five-dollar milkshake unforgettable.",
+      "I am a mid-1990s American crime film famous for its nonlinear structure and quotable dialogue.",
+      "My intertwined stories play out across the diners, apartments, and pawnshops of Los Angeles.",
+      "Two hitmen in black suits debate fast food and scripture, a boxer refuses to throw a fight, and a mysterious glowing briefcase is never explained.",
+      "Quentin Tarantino directing, John Travolta and Uma Thurman's twist dance, Samuel L. Jackson's Ezekiel 25:17 — Palme d'Or winner.",
+    ],
+    bio: "Quentin Tarantino's 1994 nonlinear crime film interweaving stories of Los Angeles criminals, winner of the Palme d'Or at Cannes.",
+    wiki: "https://en.wikipedia.org/wiki/Pulp_Fiction",
+  },
+];

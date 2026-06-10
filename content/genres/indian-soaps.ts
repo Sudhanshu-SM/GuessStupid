@@ -1,0 +1,115 @@
+import "server-only";
+import type { Figure } from "@/types/game";
+
+/**
+ * Indian soaps pool. SERVER-ONLY — never import from client components.
+ * Hint ladder: 1 cryptic · 2 era+domain · 3 origin/setting · 4 signature detail (no proper nouns) · 5 near-giveaway.
+ * QA rules: no hint contains the answer's name; aliases cover common spellings/short forms.
+ */
+export const INDIAN_SOAPS: Figure[] = [
+  {
+    id: "kyunki-saas-bhi-kabhi-bahu-thi",
+    name: "Kyunki Saas Bhi Kabhi Bahu Thi",
+    aliases: [
+      "kyunki saas bhi kabhi bahu thi",
+      "kyunki",
+      "ksbkbt",
+      "kyuki saas bhi kabhi bahu thi",
+    ],
+    category: "indian-soap",
+    region: "Asia",
+    era: "2000–2008",
+    difficulty: 1,
+    tags: ["hindi", "family-drama", "star-plus"],
+    hints: [
+      "I taught an entire country to schedule dinner around one family's tears, triumphs, and miraculous returns from the dead.",
+      "I am a Hindi television serial that began airing in 2000 and ruled prime time for eight straight years.",
+      "I followed a wealthy Gujarati business family in Mumbai, seen through the eyes of its devoted daughter-in-law.",
+      "My title is a proverb reminding every mother-in-law that she too was once a daughter-in-law, and I famously leapt my story twenty years into the future overnight.",
+      "Ekta Kapoor's Balaji Telefilms blockbuster on Star Plus; Smriti Irani played Tulsi Virani, India's most famous daughter-in-law.",
+    ],
+    bio: "Landmark Star Plus serial produced by Ekta Kapoor that dominated Indian television ratings from 2000 to 2008 and defined the saas-bahu genre.",
+    wiki: "https://en.wikipedia.org/wiki/Kyunki_Saas_Bhi_Kabhi_Bahu_Thi",
+  },
+  {
+    id: "taarak-mehta-ka-ooltah-chashmah",
+    name: "Taarak Mehta Ka Ooltah Chashmah",
+    aliases: [
+      "taarak mehta ka ooltah chashmah",
+      "tmkoc",
+      "taarak mehta",
+      "tarak mehta",
+    ],
+    category: "indian-soap",
+    region: "Asia",
+    era: "2008–present",
+    difficulty: 1,
+    tags: ["hindi", "comedy", "sab-tv"],
+    hints: [
+      "I turned one housing society's everyday squabbles into the longest-running comfort food on Indian television.",
+      "I am a Hindi comedy serial that first aired in 2008 and has crossed four thousand episodes.",
+      "I am set in a middle-class cooperative housing society in Mumbai, adapted from a Gujarati newspaper column.",
+      "My most loved character is an electronics-shop owner forever tormented by his sermonising father, his layabout son, and his soft spot for the neighbour's wife.",
+      "Gokuldham Society on SAB TV; Jethalal, Daya, and Champaklal; I am named after the real-life columnist whose bespectacled namesake narrates every episode.",
+    ],
+    bio: "India's longest-running sitcom, set in Gokuldham Society and based on Taarak Mehta's Gujarati column 'Duniya Ne Undha Chashma', airing on SAB TV since 2008.",
+    wiki: "https://en.wikipedia.org/wiki/Taarak_Mehta_Ka_Ooltah_Chashmah",
+  },
+  {
+    id: "anupamaa",
+    name: "Anupamaa",
+    aliases: ["anupamaa", "anupama"],
+    category: "indian-soap",
+    region: "Asia",
+    era: "2020–present",
+    difficulty: 2,
+    tags: ["hindi", "family-drama", "star-plus"],
+    hints: [
+      "I made a middle-aged homemaker the biggest superstar on Indian television.",
+      "I am a Hindi family drama that premiered in 2020 and parked myself at the top of the TRP charts for years.",
+      "I am set in a Gujarati joint family household in Ahmedabad.",
+      "My heroine, taken for granted by her own family, walks out of a broken marriage, opens a dance academy, and rebuilds her life on her own terms.",
+      "Rupali Ganguly's career-defining comeback on Star Plus; adapted from the Bengali serial Sreemoyee; the title is simply the heroine's first name.",
+    ],
+    bio: "Star Plus drama starring Rupali Ganguly as a devoted homemaker who reclaims her identity, consistently India's most-watched Hindi serial since its 2020 debut.",
+    wiki: "https://en.wikipedia.org/wiki/Anupamaa",
+  },
+  {
+    id: "ramayan",
+    name: "Ramayan",
+    aliases: ["ramayan", "ramayana", "ramanand sagar ramayan"],
+    category: "indian-soap",
+    region: "Asia",
+    era: "1987–1988",
+    difficulty: 2,
+    tags: ["hindi", "mythological", "doordarshan", "classic"],
+    hints: [
+      "When I aired, streets emptied, shops downed their shutters, and families garlanded their television sets before switching them on.",
+      "I am an Indian mythological television series first broadcast in 1987.",
+      "I retold India's most beloved Sanskrit epic on the national broadcaster, drawing tens of crores of viewers every Sunday morning.",
+      "I follow an exiled prince, his devoted wife abducted by a ten-headed king, and the monkey army that helps win her back.",
+      "Arun Govil and Deepika Chikhalia became living gods to viewers; my 2020 lockdown rerun on Doordarshan set world viewership records.",
+    ],
+    bio: "Ramanand Sagar's 1987 Doordarshan adaptation of the Hindu epic, one of the most-watched television series in the world, whose 2020 rerun broke global viewership records.",
+    wiki: "https://en.wikipedia.org/wiki/Ramayan_(1987_TV_series)",
+  },
+  {
+    id: "hum-log",
+    name: "Hum Log",
+    aliases: ["hum log", "humlog"],
+    category: "indian-soap",
+    region: "Asia",
+    era: "1984–1985",
+    difficulty: 3,
+    tags: ["hindi", "family-drama", "doordarshan", "classic"],
+    hints: [
+      "Before satellite channels, before soap empires, there was me — the one that started it all.",
+      "I am a Hindi television serial from 1984, my country's very first soap opera.",
+      "I aired on India's state broadcaster, following the everyday struggles of a lower-middle-class joint family in Delhi.",
+      "A veteran film legend closed each of my episodes with a folded-hands commentary; my two-word title simply means 'we people'.",
+      "Doordarshan's pioneering serial inspired by Mexican telenovelas; Ashok Kumar's iconic end-of-episode monologues made me a household ritual in 1984.",
+    ],
+    bio: "India's first television soap opera, aired on Doordarshan in 1984–85, chronicling a middle-class Delhi family with Ashok Kumar's famous closing commentaries.",
+    wiki: "https://en.wikipedia.org/wiki/Hum_Log_(TV_series)",
+  },
+];

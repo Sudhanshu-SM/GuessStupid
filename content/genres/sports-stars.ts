@@ -1,0 +1,105 @@
+import "server-only";
+import type { Figure } from "@/types/game";
+
+/**
+ * Sports stars pool. SERVER-ONLY — never import from client components.
+ * Hint ladder: 1 cryptic · 2 era+domain · 3 origin/setting · 4 signature detail (no proper nouns) · 5 near-giveaway.
+ * QA rules: no hint contains the answer's name; aliases cover common spellings/short forms.
+ */
+export const SPORTS_STARS: Figure[] = [
+  {
+    id: "sachin-tendulkar",
+    name: "Sachin Tendulkar",
+    aliases: ["sachin", "tendulkar", "sachin ramesh tendulkar"],
+    category: "sports-star",
+    region: "Asia",
+    era: "1973–",
+    difficulty: 1,
+    tags: ["india", "cricket"],
+    hints: [
+      "A nation of a billion scheduled its mood around my walk to the middle.",
+      "I dominated a bat-and-ball sport from the late 1980s into the 2010s.",
+      "Born in Mumbai, I made my international debut at 16 against a neighbouring country's fearsome pace attack.",
+      "Curly hair, a famously heavy bat, a textbook straight drive — and exactly one hundred international hundreds.",
+      "The 'Little Master'. 24 years playing for India, the 2011 World Cup at last, and the Bharat Ratna.",
+    ],
+    bio: "Indian batting legend who scored a record 100 international centuries across a 24-year career and won the 2011 Cricket World Cup.",
+    wiki: "https://en.wikipedia.org/wiki/Sachin_Tendulkar",
+  },
+  {
+    id: "lionel-messi",
+    name: "Lionel Messi",
+    aliases: ["messi", "leo messi", "la pulga"],
+    category: "sports-star",
+    region: "South America",
+    era: "1987–",
+    difficulty: 1,
+    tags: ["football"],
+    hints: [
+      "Doctors said I was too small to make it; defenders have spent twenty years wishing the doctors were right.",
+      "I have ruled world football from the mid-2000s into the 2020s.",
+      "Born in Rosario, Argentina, I moved to Spain at 13 when a club agreed to pay for my growth-hormone treatment.",
+      "A small left-footed number 10 who spent nearly two decades at one Catalan club and collected a record eight golden balls.",
+      "Argentina's captain and Barcelona's greatest; I finally lifted the World Cup in Qatar in 2022.",
+    ],
+    bio: "Argentine forward widely regarded as one of the greatest footballers ever, winner of eight Ballon d'Or awards and the 2022 FIFA World Cup.",
+    wiki: "https://en.wikipedia.org/wiki/Lionel_Messi",
+  },
+  {
+    id: "usain-bolt",
+    name: "Usain Bolt",
+    aliases: ["bolt", "usain st leo bolt", "lightning bolt"],
+    category: "sports-star",
+    region: "North America",
+    era: "1986–",
+    difficulty: 2,
+    tags: ["athletics"],
+    hints: [
+      "For 9.58 seconds at a time, I made the fastest humans alive look slow.",
+      "I ruled sprinting from the late 2000s through the 2010s.",
+      "I come from a small Caribbean island that produces sprinters the way other countries produce oil.",
+      "Unusually tall for a sprinter at 1.95 metres, I celebrated wins by leaning back and pointing both arms at the sky.",
+      "Jamaica's 'Lightning'. Eight Olympic golds across Beijing, London and Rio, and world records of 9.58 and 19.19 set in Berlin in 2009.",
+    ],
+    bio: "Jamaican sprinter who holds the 100m and 200m world records and won eight Olympic gold medals across three Games.",
+    wiki: "https://en.wikipedia.org/wiki/Usain_Bolt",
+  },
+  {
+    id: "serena-williams",
+    name: "Serena Williams",
+    aliases: ["serena", "serena jameka williams"],
+    category: "sports-star",
+    region: "North America",
+    era: "1981–",
+    difficulty: 2,
+    tags: ["tennis"],
+    hints: [
+      "I learned my craft on cracked public courts and went on to own my sport's biggest stages for over two decades.",
+      "I dominated women's tennis from the late 1990s into the 2020s.",
+      "I grew up in Compton, California, coached by a father who wrote a 78-page plan for my career before I could read.",
+      "Owner of the most feared serve in my sport's history, I won a major title while pregnant and met my older sister in nine major finals.",
+      "23 Grand Slam singles titles — an Open Era record. My sister Venus and I changed tennis forever.",
+    ],
+    bio: "American tennis great who won 23 Grand Slam singles titles, the most by any player in the Open Era.",
+    wiki: "https://en.wikipedia.org/wiki/Serena_Williams",
+  },
+  {
+    id: "don-bradman",
+    name: "Don Bradman",
+    aliases: ["bradman", "the don", "sir donald bradman", "donald bradman"],
+    category: "sports-star",
+    region: "Oceania",
+    era: "1908–2001",
+    difficulty: 3,
+    tags: ["cricket"],
+    hints: [
+      "A boy who practised with a stump and a golf ball against a water tank grew into the closest thing sport has to statistical perfection.",
+      "I towered over cricket between the World Wars, through the 1930s and 1940s.",
+      "I came from rural New South Wales and carried a young nation's pride through the Great Depression.",
+      "An entire bowling strategy aimed at the batsman's body was invented by one country purely to contain me — and it nearly broke the sport.",
+      "99.94. Bowled for a duck in my final Test in 1948, I finished four runs short of averaging 100. Australia's greatest cricketer.",
+    ],
+    bio: "Australian batsman whose Test average of 99.94 is widely considered the greatest statistical achievement in any major sport.",
+    wiki: "https://en.wikipedia.org/wiki/Don_Bradman",
+  },
+];
