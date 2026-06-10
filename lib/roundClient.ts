@@ -1,15 +1,16 @@
 import { MAX_HINTS } from "@/lib/config";
+import { getStoredLocale } from "@/lib/locale";
 import type { BoardAction, BoardResult } from "@/components/RoundBoard";
 import type { GenreId } from "@/types/genres";
 import type { RoundGuessResponse, RoundHintResponse } from "@/types/round";
 
 /** Client transport for round-token games (solo play + challenges). */
 
-async function post<T>(url: string, body: unknown): Promise<T> {
+async function post<T>(url: string, body: Record<string, unknown>): Promise<T> {
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
+    body: JSON.stringify({ ...body, locale: getStoredLocale() }),
   });
   if (!res.ok) {
     const data = (await res.json().catch(() => null)) as { error?: string } | null;

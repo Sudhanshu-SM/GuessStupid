@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Caveat, Special_Elite } from "next/font/google";
-import Link from "next/link";
 import "./globals.css";
+import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
+import InstallPrompt from "@/components/InstallPrompt";
+import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
+import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 import { GAME_NAME, GAME_TAGLINE, GAME_URL } from "@/lib/config";
 
 /* Case-file typography: typewriter for evidence, handwriting for margin notes. */
@@ -38,11 +41,24 @@ export const metadata: Metadata = {
     title: GAME_NAME,
     description: GAME_TAGLINE,
   },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: GAME_NAME,
+  },
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/icons/apple-touch-icon.png",
+  },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
   themeColor: "#16100b",
 };
 
@@ -50,31 +66,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${typewriter.variable} ${hand.variable}`}>
       <body className="min-h-screen flex flex-col">
-        <Nav />
-        <div className="flex-1">{children}</div>
-        <footer className="mt-12 border-t-2 border-dashed border-edge/80 py-6 text-center font-type text-[11px] uppercase tracking-[0.18em] text-faded">
-          <p>Evidence room · a new case is pinned at midnight UTC</p>
-          <p className="mt-2 space-x-4">
-            <Link
-              href="/answers"
-              className="underline decoration-stamp/70 underline-offset-4 hover:text-parchment"
-            >
-              Yesterday&apos;s answer
-            </Link>
-            <Link
-              href="/about"
-              className="underline decoration-stamp/70 underline-offset-4 hover:text-parchment"
-            >
-              About
-            </Link>
-            <Link
-              href="/privacy"
-              className="underline decoration-stamp/70 underline-offset-4 hover:text-parchment"
-            >
-              Privacy
-            </Link>
-          </p>
-        </footer>
+        <LocaleProvider>
+          <ServiceWorkerRegister />
+          <Nav />
+          <div className="flex-1">{children}</div>
+          <Footer />
+          <InstallPrompt />
+        </LocaleProvider>
       </body>
     </html>
   );

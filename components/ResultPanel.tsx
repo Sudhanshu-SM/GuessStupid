@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Confetti from "@/components/Confetti";
 import Countdown from "@/components/Countdown";
+import { useT } from "@/components/i18n/LocaleProvider";
 import UnlockToast from "@/components/UnlockToast";
 import { awardEvent, type AchievementDef } from "@/lib/achievements";
 import { MAX_HINTS } from "@/lib/config";
@@ -33,6 +34,7 @@ export default function ResultPanel({
   agg,
   onBack,
 }: Props) {
+  const t = useT();
   const pct = percentBeaten(agg ?? null, won, hintsUsed);
   const [copied, setCopied] = useState(false);
   const [unlocks, setUnlocks] = useState<AchievementDef[]>([]);
@@ -58,7 +60,7 @@ export default function ResultPanel({
   }
 
   return (
-    <section className="mt-6 space-y-5 animate-hint-in" aria-label="Result">
+    <section className="mt-6 space-y-5 animate-hint-in" aria-label={t("result.resultAria")}>
       {won && <Confetti />}
 
       {/* The suspect's dossier, with the verdict stamped across its corner. */}
@@ -68,14 +70,16 @@ export default function ResultPanel({
           className={`stamp stamp-slam absolute -top-3 right-2 z-10 text-xl ${won ? "" : "stamp-cold"}`}
           aria-hidden="true"
         >
-          {won ? "Case closed" : "Cold case"}
+          {won ? t("result.caseClosed") : t("result.coldCase")}
         </div>
         <p
           className={`font-type text-xs uppercase tracking-[0.3em] ${won ? "text-approve" : "text-stamp"}`}
         >
           {won
-            ? `Identified with ${hintsUsed} clue${hintsUsed === 1 ? "" : "s"}`
-            : "The suspect walked free"}
+            ? hintsUsed === 1
+              ? t("result.identifiedOne")
+              : t("result.identifiedMany", { n: hintsUsed })
+            : t("result.walkedFree")}
         </p>
         <h2 className="mt-2 font-type text-3xl text-inkwell">{answer.name}</h2>
         <p className="-rotate-1 font-hand text-xl text-stamp">{answer.era}</p>
@@ -86,7 +90,7 @@ export default function ResultPanel({
           rel="noopener noreferrer"
           className="mt-2 inline-block font-type text-sm text-stamp underline underline-offset-2"
         >
-          Read the full dossier →
+          {t("result.readDossier")}
         </a>
       </div>
 
@@ -101,12 +105,14 @@ export default function ResultPanel({
         </p>
         <p className="mt-1 font-type text-xs uppercase tracking-wider text-pencil">
           {won ? `${hintsUsed}/${MAX_HINTS}` : `X/${MAX_HINTS}`}
-          {stats ? ` · streak ${stats.currentStreak} · best ${stats.bestStreak}` : ""}
+          {stats
+            ? t("result.streakLine", { current: stats.currentStreak, best: stats.bestStreak })
+            : ""}
         </p>
         {agg && agg.players > 0 && (
           <p className="mt-1 font-type text-xs uppercase tracking-wider text-pencil">
-            {agg.players.toLocaleString()} detectives on the case
-            {pct !== null ? ` · you out-sleuthed ${pct}%` : ""}
+            {t("result.detectives", { n: agg.players.toLocaleString() })}
+            {pct !== null ? t("result.outsleuthed", { pct }) : ""}
           </p>
         )}
         <button
@@ -114,7 +120,7 @@ export default function ResultPanel({
           onClick={share}
           className="mt-3 w-full rounded-sm border-2 border-inkwell/30 bg-stamp px-4 py-2.5 font-type uppercase tracking-[0.25em] text-paper shadow-paper transition-transform active:translate-y-px"
         >
-          {copied ? "Copied to clipboard ✓" : "Leak the file"}
+          {copied ? t("result.copied") : t("result.leakFile")}
         </button>
         {onBack && (
           <button
@@ -122,7 +128,7 @@ export default function ResultPanel({
             onClick={onBack}
             className="mt-2 w-full rounded-lg border border-edge px-4 py-2.5 text-sm text-faded hover:text-parchment"
           >
-            ← Back to today&apos;s cases
+            {t("result.backToToday")}
           </button>
         )}
       </div>

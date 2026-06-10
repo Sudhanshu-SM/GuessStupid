@@ -17,14 +17,17 @@ export function buildShareText(
   return `${GAME_NAME} #${puzzleNumber} · ${genreLabel} ${score}\n${shareSquares(won, hintsUsed)}\n${GAME_URL}`;
 }
 
-/** Share text for the whole day: one row per challenge. */
+/**
+ * Share text for the whole day: one row per challenge.
+ * `summary` is the localized "{n}/{total} cases closed" line (see share.daySummary).
+ */
 export function buildDailySummaryText(
   puzzleNumber: number,
   rows: { genreLabel: string; won: boolean; hintsUsed: number }[],
+  summary: string,
 ): string {
-  const wins = rows.filter((r) => r.won).length;
   const grid = rows
     .map((r) => `${shareSquares(r.won, r.hintsUsed)} ${r.genreLabel}`)
     .join("\n");
-  return `${GAME_NAME} #${puzzleNumber} — ${wins}/${rows.length} cases closed\n${grid}\n${GAME_URL}`;
+  return `${GAME_NAME} #${puzzleNumber} — ${summary}\n${grid}\n${GAME_URL}`;
 }

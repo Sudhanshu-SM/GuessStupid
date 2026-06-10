@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useT } from "@/components/i18n/LocaleProvider";
 
 interface Props {
   open: boolean;
@@ -11,6 +12,7 @@ interface Props {
 
 /** Dialogs open as a manila case folder pulled out of the drawer. */
 export default function Modal({ open, title, onClose, children }: Props) {
+  const t = useT();
   useEffect(() => {
     if (!open) return;
     function onKey(e: KeyboardEvent) {
@@ -37,7 +39,7 @@ export default function Modal({ open, title, onClose, children }: Props) {
           style={{ clipPath: "polygon(7% 0, 93% 0, 100% 100%, 0 100%)" }}
           aria-hidden="true"
         >
-          Case file
+          {t("modal.caseFile")}
         </div>
         <div className="paper-sheet rounded-sm p-5 shadow-paperlift">
           <div className="flex items-center justify-between">
@@ -45,7 +47,7 @@ export default function Modal({ open, title, onClose, children }: Props) {
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close"
+              aria-label={t("modal.closeAria")}
               className="font-type text-lg font-bold text-stamp hover:rotate-90 transition-transform"
             >
               ✕

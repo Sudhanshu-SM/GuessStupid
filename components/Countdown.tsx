@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useT } from "@/components/i18n/LocaleProvider";
 import { msUntilNextUtcMidnight } from "@/lib/dates";
 
 function format(ms: number): string {
@@ -12,6 +13,7 @@ function format(ms: number): string {
 }
 
 export default function Countdown() {
+  const t = useT();
   const [remaining, setRemaining] = useState<number | null>(null);
 
   useEffect(() => {
@@ -26,7 +28,7 @@ export default function Countdown() {
 
   return (
     <p className="text-center font-type text-xs uppercase tracking-[0.25em] text-faded">
-      Next case lands in{" "}
+      {t("countdown.nextCase")}{" "}
       <span className="text-gold">{remaining === null ? "—" : format(remaining)}</span>
     </p>
   );

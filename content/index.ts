@@ -1,8 +1,12 @@
 import "server-only";
 import type { Figure } from "@/types/game";
 import { GENRE_IDS, type GenreId } from "@/types/genres";
+import { AMERICAN_SPORTS } from "./genres/american-sports";
+import { AMERICAN_TV } from "./genres/american-tv";
+import { ANIMALS } from "./genres/animals";
 import { BOLLYWOOD_ACTORS } from "./genres/bollywood-actors";
 import { BOLLYWOOD_MOVIES } from "./genres/bollywood-movies";
+import { BRANDS_LOGOS } from "./genres/brands-logos";
 import { CARTOONS_ANIME } from "./genres/cartoons-anime";
 import { ENGLISH_SONGS } from "./genres/english-songs";
 import { FAMOUS_INCIDENTS } from "./genres/famous-incidents";
@@ -15,6 +19,9 @@ import { INDIAN_MYTHOLOGY } from "./genres/indian-mythology";
 import { INDIAN_SOAPS } from "./genres/indian-soaps";
 import { SHOW_CHARACTERS } from "./genres/show-characters";
 import { SPORTS_STARS } from "./genres/sports-stars";
+import { SUPERHEROES } from "./genres/superheroes";
+import { US_PRESIDENTS } from "./genres/us-presidents";
+import { VIDEO_GAMES } from "./genres/video-games";
 
 /**
  * The content registry: one pool of guessable subjects per genre.
@@ -35,6 +42,13 @@ export const POOLS: Record<GenreId, Figure[]> = {
   "cartoons-anime": CARTOONS_ANIME,
   "hindi-songs": HINDI_SONGS,
   "english-songs": ENGLISH_SONGS,
+  animals: ANIMALS,
+  "us-presidents": US_PRESIDENTS,
+  "american-sports": AMERICAN_SPORTS,
+  "american-tv": AMERICAN_TV,
+  superheroes: SUPERHEROES,
+  "video-games": VIDEO_GAMES,
+  "brands-logos": BRANDS_LOGOS,
 };
 
 export function poolOf(genre: GenreId): Figure[] {
@@ -45,3 +59,4 @@ export function poolOf(genre: GenreId): Figure[] {
 export const ALL_SUBJECTS: { genre: GenreId; figure: Figure }[] = GENRE_IDS.flatMap((genre) =>
   POOLS[genre].map((figure) => ({ genre, figure })),
 );
+

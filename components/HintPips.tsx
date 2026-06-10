@@ -1,3 +1,7 @@
+"use client";
+
+import { useT } from "@/components/i18n/LocaleProvider";
+
 /**
  * Clue progress as board pins: a red pin head for each revealed clue, an
  * empty pin-hole for each one remaining.
@@ -9,11 +13,12 @@ interface Props {
 }
 
 export default function HintPips({ used, total }: Props) {
+  const t = useT();
   return (
     <div
       className="mt-4 flex items-center justify-center gap-2"
       role="img"
-      aria-label={`Clue ${Math.min(used, total)} of ${total}`}
+      aria-label={t("hintPips.aria", { used: Math.min(used, total), total })}
     >
       <div className="flex gap-2">
         {Array.from({ length: total }, (_, i) => (
@@ -28,7 +33,7 @@ export default function HintPips({ used, total }: Props) {
         ))}
       </div>
       <span className="font-type text-xs uppercase tracking-wider text-faded">
-        clue {Math.min(used, total)} of {total}
+        {t("hintPips.clueOf", { used: Math.min(used, total), total })}
       </span>
     </div>
   );

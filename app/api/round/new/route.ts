@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
+import { localizeFigure } from "@/content/i18n";
 import { MAX_HINTS } from "@/lib/config";
 import { genreOfFigure, isValidPool, randomFigure } from "@/lib/server/pool";
+import { parseLocale } from "@/types/i18n";
 import { sealRound, type RoundMode } from "@/lib/server/roundToken";
 import { genreLabel, type GenreId } from "@/types/genres";
 import type { RoundNewResponse } from "@/types/round";
@@ -13,6 +15,8 @@ interface Body {
   mode?: string;
   /** Avoid immediately repeating the previous subject in solo play. */
   excludeId?: string;
+  /** UI language — the first hint comes back localized. */
+  locale?: string;
 }
 
 export async function POST(req: NextRequest) {
@@ -32,9 +36,10 @@ export async function POST(req: NextRequest) {
 
   const genre = genreOfFigure(figure.id) as GenreId;
   const token = sealRound({ f: figure.id, r: 1, t: Date.now(), m: mode });
+  const localized = localizeFigure(figure, parseLocale(body.locale));
   const res: RoundNewResponse & { maxHints: number } = {
     token,
-    hint: figure.hints[0],
+    hint: localized.hints[0],
     category: figure.category,
     genre,
     genreLabel: genreLabel(genre),

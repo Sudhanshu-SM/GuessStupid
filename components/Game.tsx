@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import GuessBox from "@/components/GuessBox";
 import HintCard, { PIN_POSITIONS } from "@/components/HintCard";
 import HintPips from "@/components/HintPips";
+import { interp } from "@/components/i18n/interp";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import ProximityChips from "@/components/ProximityChips";
 import ResultPanel from "@/components/ResultPanel";
 import UnlockToast from "@/components/UnlockToast";
@@ -32,6 +34,7 @@ interface Props {
 
 /** One of the day's five challenges: the hint board, guess box, and result panel. */
 export default function Game({ puzzle, onBack, onStateChange }: Props) {
+  const { locale, t } = useLocale();
   const [day, setDay] = useState<SlotState>(() => freshSlotState(puzzle));
   const [stats, setStats] = useState<Stats | null>(null);
   const [agg, setAgg] = useState<DailyAggregate | null>(null);
@@ -93,6 +96,7 @@ export default function Game({ puzzle, onBack, onStateChange }: Props) {
             slot: puzzle.slot,
             token: day.token,
             deviceId: getDeviceId() ?? undefined,
+            locale,
           }),
         });
         if (!res.ok) throw new Error(`Request failed (${res.status})`);
@@ -124,12 +128,12 @@ export default function Game({ puzzle, onBack, onStateChange }: Props) {
           fetchAgg();
         }
       } catch {
-        setError("Couldn't reach the server. Check your connection and try again.");
+        setError(t("game.serverError"));
       } finally {
         setBusy(false);
       }
     },
-    [busy, day, puzzle.slot, fetchAgg],
+    [busy, day, puzzle.slot, fetchAgg, locale, t],
   );
 
   const onGuess = useCallback(
@@ -137,13 +141,13 @@ export default function Game({ puzzle, onBack, onStateChange }: Props) {
       const norm = normalizeName(text);
       if (!norm) return;
       if (day.guesses.some((g) => !g.pass && normalizeName(g.text) === norm)) {
-        setError("You already tried that one.");
+        setError(t("game.alreadyTried"));
         setNudge((n) => n + 1);
         return;
       }
       void send({ guess: text });
     },
-    [day.guesses, send],
+    [day.guesses, send, t],
   );
 
   const onPass = useCallback(() => {
@@ -153,26 +157,35 @@ export default function Game({ puzzle, onBack, onStateChange }: Props) {
   const finished = day.status !== "playing";
 
   return (
-    <section aria-label={`Challenge ${puzzle.slot + 1}: ${puzzle.genreLabel}`}>
+    <section
+      aria-label={t("game.challengeAria", {
+        n: puzzle.slot + 1,
+        genre: t(`genres.labels.${puzzle.genre}`),
+      })}
+    >
       <div className="mt-4 flex items-center justify-between">
         <button
           type="button"
           onClick={onBack}
           className="font-type text-xs uppercase tracking-wider text-faded hover:text-parchment"
         >
-          ← All cases
+          {t("game.allCases")}
         </button>
         <p className="font-type text-xs uppercase tracking-[0.25em] text-faded">
-          Case <span className="text-gold">#{puzzle.puzzleNumber}</span> · file{" "}
-          <span className="text-gold">{puzzle.slot + 1}/5</span>
+          {interp(t("game.caseFileLine"), {
+            number: <span className="text-gold">#{puzzle.puzzleNumber}</span>,
+            slot: <span className="text-gold">{puzzle.slot + 1}</span>,
+            total: <span className="text-gold">5</span>,
+          })}
         </p>
       </div>
       <p className="mt-2 text-center font-type text-xs uppercase tracking-[0.25em] text-faded">
-        <span className="text-gold">{puzzle.genreLabel}</span> · subject class:{" "}
+        <span className="text-gold">{t(`genres.labels.${puzzle.genre}`)}</span> ·{" "}
+        {t("game.subjectClass")}{" "}
         <span className="capitalize text-gold">{puzzle.category.replace(/-/g, " ")}</span>
       </p>
 
-      <section className="relative mt-5" aria-label="Hints" aria-live="polite">
+      <section className="relative mt-5" aria-label={t("game.hintsAria")} aria-live="polite">
         {/* Red string connecting the evidence pins (peeks out between cards). */}
         {day.hints.length > 1 && (
           <svg
@@ -231,7 +244,10 @@ export default function Game({ puzzle, onBack, onStateChange }: Props) {
           )}
           {day.feedback && <ProximityChips feedback={day.feedback} />}
           {day.guesses.length > 0 && (
-            <ul className="mt-4 flex flex-wrap justify-center gap-2" aria-label="Previous guesses">
+            <ul
+              className="mt-4 flex flex-wrap justify-center gap-2"
+              aria-label={t("game.prevGuessesAria")}
+            >
               {day.guesses.map((g, i) => (
                 <li
                   key={i}
@@ -239,7 +255,7 @@ export default function Game({ puzzle, onBack, onStateChange }: Props) {
                     g.pass ? "italic" : "line-through decoration-stamp/80 decoration-2"
                   }`}
                 >
-                  {g.text}
+                  {g.pass ? t("game.skipped") : g.text}
                 </li>
               ))}
             </ul>
@@ -254,7 +270,7 @@ export default function Game({ puzzle, onBack, onStateChange }: Props) {
           answer={day.answer}
           hintsUsed={day.hintsUsed}
           puzzleNumber={day.puzzleNumber}
-          genreLabel={puzzle.genreLabel}
+          genreLabel={t(`genres.labels.${puzzle.genre}`)}
           stats={stats}
           agg={agg}
           onBack={onBack}

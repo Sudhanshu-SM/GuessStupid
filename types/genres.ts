@@ -17,7 +17,14 @@ export type GenreId =
   | "indian-mythology"
   | "cartoons-anime"
   | "hindi-songs"
-  | "english-songs";
+  | "english-songs"
+  | "animals"
+  | "us-presidents"
+  | "american-sports"
+  | "american-tv"
+  | "superheroes"
+  | "video-games"
+  | "brands-logos";
 
 export interface GenreDef {
   id: GenreId;
@@ -42,6 +49,13 @@ export const GENRES: GenreDef[] = [
   { id: "cartoons-anime", label: "Cartoons & Anime", emoji: "🐉", blurb: "Animated favourites from toons to anime." },
   { id: "hindi-songs", label: "Hindi Songs & Singers", emoji: "🎵", blurb: "Guess the Hindi song or the voice behind it." },
   { id: "english-songs", label: "English Songs & Singers", emoji: "🎸", blurb: "Guess the English hit or the artist behind it." },
+  { id: "animals", label: "Animal Kingdom", emoji: "🐾", blurb: "Famous animals from history and creatures of the wild." },
+  { id: "us-presidents", label: "US Presidents & Politicians", emoji: "🦅", blurb: "Leaders who shaped America, from founders to the modern era." },
+  { id: "american-sports", label: "American Sports Legends", emoji: "🏈", blurb: "Icons of the NFL, NBA, MLB, the ring, and the court." },
+  { id: "american-tv", label: "American Sitcoms & Dramas", emoji: "📻", blurb: "The shows everyone binged, quoted, and rewatched." },
+  { id: "superheroes", label: "Superheroes & Comics", emoji: "🦸", blurb: "Caped crusaders and masked heroes of Marvel and DC." },
+  { id: "video-games", label: "Video Games & Characters", emoji: "🎮", blurb: "Legendary games and the characters who star in them." },
+  { id: "brands-logos", label: "Brands & Logos", emoji: "🏷️", blurb: "Guess the brand behind the logo, slogan, or origin story." },
 ];
 
 export const GENRE_IDS: GenreId[] = GENRES.map((g) => g.id);
@@ -60,3 +74,4 @@ export function genreLabel(id: GenreId): string {
 
 /** Pool selector for Solo Play and Battle rooms: a single genre or everything mixed. */
 export type PoolId = GenreId | "all";
+

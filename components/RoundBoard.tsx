@@ -5,6 +5,7 @@ import Confetti from "@/components/Confetti";
 import GuessBox from "@/components/GuessBox";
 import HintCard, { PIN_POSITIONS } from "@/components/HintCard";
 import HintPips from "@/components/HintPips";
+import { useT } from "@/components/i18n/LocaleProvider";
 import ProximityChips from "@/components/ProximityChips";
 import { MAX_HINTS } from "@/lib/config";
 import { normalizeName } from "@/lib/match";
@@ -69,6 +70,7 @@ export default function RoundBoard({
   resultExtra,
   onFinish,
 }: Props) {
+  const t = useT();
   const [hints, setHints] = useState<string[]>([firstHint]);
   const [guesses, setGuesses] = useState<{ text: string; pass: boolean }[]>([]);
   const [token, setToken] = useState<string | undefined>(initialToken);
@@ -98,7 +100,7 @@ export default function RoundBoard({
       const norm = normalizeName(action.guess);
       if (!norm) return;
       if (guesses.some((g) => !g.pass && normalizeName(g.text) === norm)) {
-        setError("You already tried that one.");
+        setError(t("game.alreadyTried"));
         setNudge((n) => n + 1);
         return;
       }
@@ -136,7 +138,7 @@ export default function RoundBoard({
         onFinish?.(info);
       }
     } catch {
-      setError("Couldn't reach the server. Try again.");
+      setError(t("game.serverErrorShort"));
     } finally {
       setBusy(false);
     }
@@ -147,10 +149,10 @@ export default function RoundBoard({
   return (
     <div>
       <p className="mt-2 text-center font-type text-xs uppercase tracking-[0.25em] text-faded">
-        subject class: <span className="capitalize text-gold">{category}</span>
+        {t("game.subjectClass")} <span className="capitalize text-gold">{category}</span>
       </p>
 
-      <section className="relative mt-5" aria-label="Hints" aria-live="polite">
+      <section className="relative mt-5" aria-label={t("game.hintsAria")} aria-live="polite">
         {hints.length > 1 && (
           <svg
             className="evidence-thread"
@@ -201,7 +203,10 @@ export default function RoundBoard({
           )}
           {feedback && <ProximityChips feedback={feedback} />}
           {guesses.length > 0 && (
-            <ul className="mt-4 flex flex-wrap justify-center gap-2" aria-label="Previous guesses">
+            <ul
+              className="mt-4 flex flex-wrap justify-center gap-2"
+              aria-label={t("game.prevGuessesAria")}
+            >
               {guesses.map((g, i) => (
                 <li
                   key={i}
@@ -209,7 +214,7 @@ export default function RoundBoard({
                     g.pass ? "italic" : "line-through decoration-stamp/80 decoration-2"
                   }`}
                 >
-                  {g.text}
+                  {g.pass ? t("game.skipped") : g.text}
                 </li>
               ))}
             </ul>
@@ -219,7 +224,7 @@ export default function RoundBoard({
       )}
 
       {done && finished && (
-        <section className="mt-6 space-y-4 animate-hint-in" aria-label="Result">
+        <section className="mt-6 space-y-4 animate-hint-in" aria-label={t("result.resultAria")}>
           {finished.won && <Confetti />}
           <div className="paper-sheet -rotate-[0.4deg] rounded-sm p-5 pb-6 pt-7 text-center">
             <span className="pushpin" style={{ left: "50%" }} aria-hidden="true" />
@@ -229,7 +234,7 @@ export default function RoundBoard({
               }`}
               aria-hidden="true"
             >
-              {finished.won ? "Case closed" : "Cold case"}
+              {finished.won ? t("result.caseClosed") : t("result.coldCase")}
             </div>
             <p
               className={`font-type text-xs uppercase tracking-[0.3em] ${
@@ -237,8 +242,10 @@ export default function RoundBoard({
               }`}
             >
               {finished.won
-                ? `Identified with ${finished.hintsUsed} clue${finished.hintsUsed === 1 ? "" : "s"}`
-                : "The suspect walked free"}
+                ? finished.hintsUsed === 1
+                  ? t("result.identifiedOne")
+                  : t("result.identifiedMany", { n: finished.hintsUsed })
+                : t("result.walkedFree")}
             </p>
             <h2 className="mt-2 font-type text-3xl text-inkwell">{finished.answer.name}</h2>
             <p className="-rotate-1 font-hand text-xl text-stamp">{finished.answer.era}</p>
@@ -249,7 +256,7 @@ export default function RoundBoard({
               rel="noopener noreferrer"
               className="mt-2 inline-block font-type text-sm text-stamp underline underline-offset-2"
             >
-              Read the full dossier →
+              {t("result.readDossier")}
             </a>
           </div>
           {resultExtra?.(finished)}

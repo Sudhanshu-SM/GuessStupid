@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useT } from "@/components/i18n/LocaleProvider";
 import { ACHIEVEMENTS, loadAchievements, type AchState } from "@/lib/achievements";
 import type { Stats } from "@/lib/stats";
 
 /** Badge grid shown in the Achievements tab of the stats modal. */
 
 export default function AchievementsPanel({ stats }: { stats: Stats | null }) {
+  const t = useT();
   const [state, setState] = useState<AchState | null>(null);
 
   // Read on mount so the grid reflects unlocks from any mode.
@@ -21,7 +23,7 @@ export default function AchievementsPanel({ stats }: { stats: Stats | null }) {
   return (
     <div>
       <p className="text-center font-type text-xs uppercase tracking-wider text-pencil">
-        {unlockedCount} of {ACHIEVEMENTS.length} earned
+        {t("achievements.earnedOf", { n: unlockedCount, total: ACHIEVEMENTS.length })}
       </p>
       <ul className="mt-3 grid max-h-[55vh] grid-cols-3 gap-2 overflow-y-auto pr-1">
         {ACHIEVEMENTS.map((a) => {
@@ -40,8 +42,12 @@ export default function AchievementsPanel({ stats }: { stats: Stats | null }) {
               <p className="text-2xl" aria-hidden="true">
                 {unlocked ? a.icon : "🔒"}
               </p>
-              <p className="mt-1 text-[11px] font-semibold leading-tight text-inkwell">{a.name}</p>
-              <p className="mt-0.5 text-[10px] leading-tight text-pencil">{a.desc}</p>
+              <p className="mt-1 text-[11px] font-semibold leading-tight text-inkwell">
+                {t(`achievements.names.${a.id}`)}
+              </p>
+              <p className="mt-0.5 text-[10px] leading-tight text-pencil">
+                {t(`achievements.descs.${a.id}`)}
+              </p>
               {prog !== null && !unlocked && (
                 <p className="mt-0.5 font-type text-[10px] font-bold text-stamp">
                   {prog}/{a.goal}

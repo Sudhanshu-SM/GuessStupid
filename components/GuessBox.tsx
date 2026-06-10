@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useT } from "@/components/i18n/LocaleProvider";
 import { normalizeName } from "@/lib/match";
 
 interface Props {
@@ -31,6 +32,7 @@ export default function GuessBox({
   nudge = 0,
   confirmPass = false,
 }: Props) {
+  const t = useT();
   const [names, setNames] = useState<string[]>([]);
   const [value, setValue] = useState("");
   const [open, setOpen] = useState(false);
@@ -125,7 +127,7 @@ export default function GuessBox({
     }
   }
 
-  const baseLabel = passLabel ?? (lastHint ? "Give up" : "Skip → next clue");
+  const baseLabel = passLabel ?? (lastHint ? t("guessBox.giveUp") : t("guessBox.skip"));
 
   return (
     <div>
@@ -135,7 +137,7 @@ export default function GuessBox({
           type="text"
           value={value}
           disabled={disabled}
-          placeholder="Name your suspect…"
+          placeholder={t("guessBox.placeholder")}
           autoComplete="off"
           autoCorrect="off"
           spellCheck={false}
@@ -149,7 +151,7 @@ export default function GuessBox({
           className={`w-full rounded-sm border-2 bg-paper px-4 py-3 font-type text-inkwell shadow-paper outline-none placeholder:text-pencil/70 focus:border-stamp ${
             shaking ? "border-stamp" : "border-paper2"
           }`}
-          aria-label="Your guess"
+          aria-label={t("guessBox.guessAria")}
           aria-expanded={open && suggestions.length > 0}
           role="combobox"
         />
@@ -186,7 +188,7 @@ export default function GuessBox({
           onClick={() => submit(value)}
           className="flex-1 rounded-sm border-2 border-inkwell/30 bg-stamp px-4 py-2.5 font-type uppercase tracking-[0.25em] text-paper shadow-paper transition-transform active:translate-y-px disabled:opacity-40"
         >
-          Accuse
+          {t("guessBox.accuse")}
         </button>
         <button
           type="button"
@@ -198,7 +200,7 @@ export default function GuessBox({
               : "border-edge text-faded hover:border-faded hover:text-parchment"
           }`}
         >
-          {armed ? "Sure? Tap again" : baseLabel}
+          {armed ? t("guessBox.confirm") : baseLabel}
         </button>
       </div>
     </div>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import AchievementsPanel from "@/components/AchievementsPanel";
+import { useT } from "@/components/i18n/LocaleProvider";
 import Modal from "@/components/Modal";
 import { MAX_HINTS } from "@/lib/config";
 import type { Stats } from "@/lib/stats";
@@ -24,30 +25,31 @@ function Stat({ label, value }: { label: string; value: string | number }) {
 }
 
 export default function StatsModal({ open, onClose, stats }: Props) {
+  const t = useT();
   const [tab, setTab] = useState<Tab>("stats");
   const winPct = stats && stats.played > 0 ? Math.round((stats.won / stats.played) * 100) : 0;
   const maxDist = stats ? Math.max(1, ...stats.hintDist) : 1;
 
   return (
-    <Modal open={open} title="Detective record" onClose={onClose}>
+    <Modal open={open} title={t("stats.title")} onClose={onClose}>
       <div className="mb-4 flex gap-1 rounded-sm border border-pencil/30 p-1" role="tablist">
         {(
           [
-            { id: "stats", label: "Statistics" },
-            { id: "awards", label: "Commendations" },
+            { id: "stats", label: t("stats.tabStats") },
+            { id: "awards", label: t("stats.tabAwards") },
           ] as { id: Tab; label: string }[]
-        ).map((t) => (
+        ).map((tabDef) => (
           <button
-            key={t.id}
+            key={tabDef.id}
             type="button"
             role="tab"
-            aria-selected={tab === t.id}
-            onClick={() => setTab(t.id)}
+            aria-selected={tab === tabDef.id}
+            onClick={() => setTab(tabDef.id)}
             className={`flex-1 rounded-sm px-3 py-1.5 font-type text-xs uppercase tracking-wider ${
-              tab === t.id ? "bg-stamp font-bold text-paper" : "text-pencil hover:text-inkwell"
+              tab === tabDef.id ? "bg-stamp font-bold text-paper" : "text-pencil hover:text-inkwell"
             }`}
           >
-            {t.label}
+            {tabDef.label}
           </button>
         ))}
       </div>
@@ -55,18 +57,18 @@ export default function StatsModal({ open, onClose, stats }: Props) {
       {tab === "awards" ? (
         <AchievementsPanel stats={stats} />
       ) : !stats || stats.played === 0 ? (
-        <p className="text-sm text-pencil">Open your first case to start your record.</p>
+        <p className="text-sm text-pencil">{t("stats.empty")}</p>
       ) : (
         <div className="space-y-5">
           <div className="grid grid-cols-4 gap-2">
-            <Stat label="Cases" value={stats.played} />
-            <Stat label="Closed %" value={winPct} />
-            <Stat label="Streak" value={stats.currentStreak} />
-            <Stat label="Best" value={stats.bestStreak} />
+            <Stat label={t("stats.cases")} value={stats.played} />
+            <Stat label={t("stats.closedPct")} value={winPct} />
+            <Stat label={t("stats.streak")} value={stats.currentStreak} />
+            <Stat label={t("stats.best")} value={stats.bestStreak} />
           </div>
           <div>
             <p className="mb-2 font-type text-xs uppercase tracking-widest text-pencil">
-              Clues needed to close the case
+              {t("stats.cluesHeader")}
             </p>
             <div className="space-y-1">
               {Array.from({ length: MAX_HINTS }, (_, i) => (

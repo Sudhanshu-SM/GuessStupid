@@ -4,7 +4,9 @@ import { matchesAny } from "@/lib/match";
 import { figureById } from "@/lib/server/pool";
 import { proximityFeedback } from "@/lib/server/proximity";
 import { openRound, sealRound } from "@/lib/server/roundToken";
+import { localizeFigure } from "@/content/i18n";
 import type { Figure } from "@/types/game";
+import { parseLocale } from "@/types/i18n";
 import type { RoundAnswer, RoundGuessResponse } from "@/types/round";
 
 export const runtime = "nodejs";
@@ -13,6 +15,8 @@ interface Body {
   token?: string;
   guess?: string;
   giveup?: boolean;
+  /** UI language — hints and the answer bio come back localized. */
+  locale?: string;
 }
 
 function answerOf(figure: Figure): RoundAnswer {
@@ -35,8 +39,10 @@ export async function POST(req: NextRequest) {
   const p = typeof body.token === "string" ? openRound(body.token) : null;
   if (!p) return NextResponse.json({ error: "Invalid token" }, { status: 400 });
 
-  const figure = figureById(p.f);
-  if (!figure) return NextResponse.json({ error: "Unknown figure" }, { status: 400 });
+  const canonical = figureById(p.f);
+  if (!canonical) return NextResponse.json({ error: "Unknown figure" }, { status: 400 });
+  // Matching uses canonical names/aliases; only hints and bio are localized.
+  const figure = localizeFigure(canonical, parseLocale(body.locale));
 
   if (body.giveup) {
     const res: RoundGuessResponse = {

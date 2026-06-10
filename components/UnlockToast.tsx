@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useT } from "@/components/i18n/LocaleProvider";
 import type { AchievementDef } from "@/lib/achievements";
 
 /**
@@ -14,6 +15,7 @@ interface Props {
 }
 
 export default function UnlockToast({ unlocks, onDone }: Props) {
+  const t = useT();
   useEffect(() => {
     if (unlocks.length === 0) return;
     const id = window.setTimeout(onDone, 4000);
@@ -36,9 +38,9 @@ export default function UnlockToast({ unlocks, onDone }: Props) {
           <span className="text-2xl" aria-hidden="true">{a.icon}</span>
           <div>
             <p className="font-type text-xs font-bold uppercase tracking-widest text-stamp">
-              Commendation earned
+              {t("achievements.toastTitle")}
             </p>
-            <p className="text-sm font-bold text-inkwell">{a.name}</p>
+            <p className="text-sm font-bold text-inkwell">{t(`achievements.names.${a.id}`)}</p>
           </div>
         </div>
       ))}

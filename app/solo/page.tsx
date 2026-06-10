@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { useT } from "@/components/i18n/LocaleProvider";
 import RoundBoard, { type FinishedInfo } from "@/components/RoundBoard";
 import UnlockToast from "@/components/UnlockToast";
 import { awardEvent, type AchievementDef } from "@/lib/achievements";
@@ -9,6 +10,7 @@ import { GENRES, type PoolId } from "@/types/genres";
 
 /** Solo Play: unlimited rounds, the player picks the genre. No streaks at stake. */
 export default function SoloPage() {
+  const t = useT();
   const [pool, setPool] = useState<PoolId>("all");
   const [round, setRound] = useState<NewRound | null>(null);
   const [roundKey, setRoundKey] = useState(0);
@@ -26,11 +28,11 @@ export default function SoloPage() {
       setRound(r);
       setRoundKey((k) => k + 1);
     } catch {
-      setError("Couldn't start a round. Try again.");
+      setError(t("solo.cantStart"));
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t]);
 
   async function copyChallenge(token: string) {
     try {
@@ -51,14 +53,14 @@ export default function SoloPage() {
           onClick={() => void begin(pool, lastFigureId)}
           className="w-full rounded-lg bg-gold px-4 py-2.5 font-semibold text-ink"
         >
-          Play another
+          {t("solo.playAnother")}
         </button>
         <button
           type="button"
           onClick={() => setRound(null)}
           className="w-full rounded-lg border border-edge px-4 py-2.5 text-sm text-faded hover:text-parchment"
         >
-          Switch genre
+          {t("solo.switchGenre")}
         </button>
         {info.challengeToken && (
           <button
@@ -66,7 +68,7 @@ export default function SoloPage() {
             onClick={() => void copyChallenge(info.challengeToken as string)}
             className="w-full rounded-lg border border-edge px-4 py-2.5 text-sm text-faded hover:text-parchment"
           >
-            {copied ? "Link copied!" : "Challenge a friend with this one"}
+            {copied ? t("solo.linkCopied") : t("solo.challengeFriend")}
           </button>
         )}
       </div>
@@ -75,15 +77,15 @@ export default function SoloPage() {
 
   return (
     <main className="mx-auto w-full max-w-md px-4">
-      <h1 className="mt-6 text-center font-type text-2xl font-bold text-gold">Solo Play</h1>
+      <h1 className="mt-6 text-center font-type text-2xl font-bold text-gold">
+        {t("solo.title")}
+      </h1>
 
       {!round ? (
         <>
-          <p className="mt-1 text-center text-sm text-faded">
-            Unlimited rounds, no streaks at stake. Pick your genre:
-          </p>
+          <p className="mt-1 text-center text-sm text-faded">{t("solo.subtitle")}</p>
 
-          <ul className="mt-4 space-y-2" aria-label="Genres">
+          <ul className="mt-4 space-y-2" aria-label={t("solo.genresAria")}>
             <li>
               <button
                 type="button"
@@ -97,9 +99,9 @@ export default function SoloPage() {
               >
                 <span className="mr-2" aria-hidden="true">🎲</span>
                 <span className="font-type text-sm font-bold uppercase tracking-wider">
-                  Everything
+                  {t("solo.everything")}
                 </span>
-                <span className="ml-2 text-xs text-faded">A surprise from any genre.</span>
+                <span className="ml-2 text-xs text-faded">{t("solo.everythingBlurb")}</span>
               </button>
             </li>
             {GENRES.map((g) => (
@@ -116,9 +118,9 @@ export default function SoloPage() {
                 >
                   <span className="mr-2" aria-hidden="true">{g.emoji}</span>
                   <span className="font-type text-sm font-bold uppercase tracking-wider">
-                    {g.label}
+                    {t(`genres.labels.${g.id}`)}
                   </span>
-                  <span className="ml-2 text-xs text-faded">{g.blurb}</span>
+                  <span className="ml-2 text-xs text-faded">{t(`genres.blurbs.${g.id}`)}</span>
                 </button>
               </li>
             ))}
@@ -130,12 +132,13 @@ export default function SoloPage() {
             onClick={() => void begin(pool)}
             className="sticky bottom-4 mt-6 w-full rounded-lg bg-gold px-4 py-3 font-semibold text-ink shadow-paper disabled:opacity-40"
           >
-            {loading ? "Pulling a file…" : "Open a case"}
+            {loading ? t("solo.pulling") : t("solo.openCase")}
           </button>
         </>
       ) : (
         <p className="mt-1 text-center font-type text-xs uppercase tracking-[0.25em] text-faded">
-          Genre: <span className="text-gold">{round.genreLabel}</span>
+          {t("solo.genrePrefix")}{" "}
+          <span className="text-gold">{t(`genres.labels.${round.genre}`)}</span>
         </p>
       )}
 

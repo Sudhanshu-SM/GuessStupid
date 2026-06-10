@@ -13,12 +13,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import GuessBox from "@/components/GuessBox";
 import HintCard from "@/components/HintCard";
+import { useT } from "@/components/i18n/LocaleProvider";
 import ProximityChips from "@/components/ProximityChips";
 import TimerBar from "@/components/TimerBar";
 import UnlockToast from "@/components/UnlockToast";
 import { awardEvent, type AchievementDef } from "@/lib/achievements";
 import { MAX_HINTS } from "@/lib/config";
 import { getDeviceId } from "@/lib/device";
+import { getStoredLocale } from "@/lib/locale";
 import { normalizeName } from "@/lib/match";
 import { browserSupabase } from "@/lib/supabaseBrowser";
 import type { GuessFeedback } from "@/types/game";
@@ -53,7 +55,8 @@ interface RoundState {
 interface HintTimer {
   deadline: number;
   duration: number;
-  label: string;
+  /** True once the last hint is out — the label switches to the final countdown. */
+  final: boolean;
 }
 
 interface FeedItem {
@@ -64,11 +67,11 @@ interface FeedItem {
   seconds: number;
 }
 
-async function post<T>(url: string, body: unknown): Promise<T> {
+async function post<T>(url: string, body: Record<string, unknown>): Promise<T> {
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
+    body: JSON.stringify({ ...body, locale: getStoredLocale() }),
   });
   if (!res.ok) throw new Error(`Request failed (${res.status})`);
   return (await res.json()) as T;
@@ -81,6 +84,7 @@ function makeCode(): string {
 }
 
 export default function RoomPage() {
+  const t = useT();
   const supabase = browserSupabase();
   const deviceId = useRef<string>("");
   const channelRef = useRef<RealtimeChannel | null>(null);
@@ -139,7 +143,7 @@ export default function RoomPage() {
     setHintTimer({
       deadline: Date.now() + duration,
       duration,
-      label: final ? "Final hint — round ends in" : "Next hint in",
+      final,
     });
   }, [stage, roundN, hintCount]);
 
@@ -271,9 +275,9 @@ export default function RoomPage() {
         void ch.send({ type: "broadcast", event: "end_round", payload: { n } });
       });
     } catch {
-      setNotice("Couldn't start the round — check your connection.");
+      setNotice(t("room.cantStartRound"));
     }
-  }, []);
+  }, [t]);
 
   const hostAfterRound = useCallback(
     (n: number) => {
@@ -296,7 +300,7 @@ export default function RoomPage() {
   const joinRoom = useCallback(
     (roomCode: string, asHost: boolean) => {
       if (!supabase) return;
-      const trimmedName = name.trim().slice(0, 20) || "Player";
+      const trimmedName = name.trim().slice(0, 20) || t("room.player");
       try {
         window.localStorage.setItem(NAME_KEY, trimmedName);
       } catch {
@@ -316,7 +320,7 @@ export default function RoomPage() {
         let hostPresent = false;
         for (const [id, metas] of Object.entries(state)) {
           const meta = metas[0] ?? {};
-          map[id] = { name: meta.name ?? "Player", host: meta.host === true };
+          map[id] = { name: meta.name ?? t("room.player"), host: meta.host === true };
           if (meta.host === true) hostPresent = true;
         }
         setPlayers(map);
@@ -353,6 +357,25 @@ export default function RoomPage() {
           guesses: [],
         });
         setStage("round");
+        // The broadcast hint is English; swap in the localized first hint.
+        const locale = getStoredLocale();
+        if (locale !== "en") {
+          fetch("/api/round/first", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ token: p.token, locale }),
+          })
+            .then((r) => r.json())
+            .then((d: { hints?: string[] }) => {
+              if (!d.hints?.length) return;
+              setRound((prev) =>
+                prev && prev.n === p.n ? { ...prev, hints: d.hints as string[] } : prev,
+              );
+            })
+            .catch(() => {
+              /* keep the English hint */
+            });
+        }
       });
 
       ch.on("broadcast", { event: "hint" }, ({ payload }) => {
@@ -402,7 +425,7 @@ export default function RoomPage() {
           void ch.track({ name: trimmedName, host: asHost });
           setStage("lobby");
         } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
-          setNotice("Connection problem — refresh and try again.");
+          setNotice(t("room.connectionProblem"));
         }
       });
 
@@ -412,7 +435,7 @@ export default function RoomPage() {
       setScores({});
       setHostLeft(false);
     },
-    [supabase, name, revealUpTo, finishMyRound, hostMaybeEndRound, hostAfterRound],
+    [supabase, name, revealUpTo, finishMyRound, hostMaybeEndRound, hostAfterRound, t],
   );
 
   // ---------- Player actions ----------
@@ -441,7 +464,7 @@ export default function RoomPage() {
           payload: {
             n: r.n,
             deviceId: deviceId.current,
-            name: name.trim().slice(0, 20) || "Player",
+            name: name.trim().slice(0, 20) || t("room.player"),
             hintsUsed: res.hintsUsed,
             score: res.score ?? 0,
             seconds: res.seconds ?? 0,
@@ -456,7 +479,7 @@ export default function RoomPage() {
         setNudge((n) => n + 1);
       }
     } catch {
-      setNotice("Couldn't reach the server.");
+      setNotice(t("room.cantReach"));
     } finally {
       busyRef.current = false;
       setBusy(false);
@@ -494,12 +517,10 @@ export default function RoomPage() {
   if (!supabase) {
     return (
       <main className="mx-auto w-full max-w-md px-4 py-12 text-center">
-        <h1 className="font-type text-2xl font-bold text-gold">Battle Rooms</h1>
-        <p className="mt-3 text-sm text-faded">
-          Multiplayer isn&apos;t configured on this deployment (missing Supabase settings).
-        </p>
+        <h1 className="font-type text-2xl font-bold text-gold">{t("room.title")}</h1>
+        <p className="mt-3 text-sm text-faded">{t("room.notConfigured")}</p>
         <Link href="/" className="mt-6 inline-block text-sm text-gold underline">
-          Play the daily challenges →
+          {t("room.playDailies")}
         </Link>
       </main>
     );
@@ -511,22 +532,23 @@ export default function RoomPage() {
 
   return (
     <main className="mx-auto w-full max-w-md px-4">
-      <h1 className="mt-6 text-center font-type text-2xl font-bold text-gold">Battle Rooms</h1>
+      <h1 className="mt-6 text-center font-type text-2xl font-bold text-gold">
+        {t("room.title")}
+      </h1>
 
       {stage === "entry" && (
         <div className="mt-6 space-y-4">
           <p className="text-center text-sm text-faded">
-            Battle friends live: {ROUNDS} rounds in the genre the host picks, hints reveal
-            every {HINT_INTERVAL_MS / 1000}s, fastest correct guess scores most.
+            {t("room.intro", { rounds: ROUNDS, secs: HINT_INTERVAL_MS / 1000 })}
           </p>
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Your name"
+            placeholder={t("room.yourName")}
             maxLength={20}
             className="w-full rounded-lg border border-edge bg-panel px-4 py-3 outline-none placeholder:text-faded focus:border-gold"
-            aria-label="Your name"
+            aria-label={t("room.yourName")}
           />
           <button
             type="button"
@@ -534,16 +556,16 @@ export default function RoomPage() {
             onClick={() => joinRoom(makeCode(), true)}
             className="w-full rounded-lg bg-gold px-4 py-3 font-semibold text-ink disabled:opacity-40"
           >
-            Create a room
+            {t("room.createRoom")}
           </button>
           <div className="flex gap-2">
             <input
               type="text"
               value={codeInput}
               onChange={(e) => setCodeInput(e.target.value.toUpperCase().slice(0, 5))}
-              placeholder="Room code"
+              placeholder={t("room.roomCode")}
               className="flex-1 rounded-lg border border-edge bg-panel px-4 py-3 uppercase tracking-widest outline-none placeholder:normal-case placeholder:tracking-normal placeholder:text-faded focus:border-gold"
-              aria-label="Room code"
+              aria-label={t("room.roomCode")}
             />
             <button
               type="button"
@@ -551,7 +573,7 @@ export default function RoomPage() {
               onClick={() => joinRoom(codeInput, false)}
               className="rounded-lg border border-edge px-4 py-3 text-sm font-semibold text-faded hover:text-parchment disabled:opacity-40"
             >
-              Join
+              {t("room.join")}
             </button>
           </div>
           {notice && <p className="text-center text-sm text-lose">{notice}</p>}
@@ -560,27 +582,27 @@ export default function RoomPage() {
 
       {stage === "lobby" && (
         <div className="mt-6 space-y-4 text-center">
-          <p className="text-sm text-faded">Room code</p>
+          <p className="text-sm text-faded">{t("room.roomCode")}</p>
           <p className="text-4xl font-bold tracking-[0.3em] text-gold">{code}</p>
           <button
             type="button"
             onClick={() => void copyInvite()}
             className="mx-auto block rounded-lg border border-edge px-4 py-2 text-sm text-faded hover:border-faded hover:text-parchment"
           >
-            {copiedInvite ? "Link copied!" : "Copy invite link"}
+            {copiedInvite ? t("room.linkCopied") : t("room.copyInvite")}
           </button>
-          <p className="text-xs text-faded">
-            Friends can also visit this page and enter the code.
-          </p>
+          <p className="text-xs text-faded">{t("room.friendsHint")}</p>
           <div className="rounded-xl border border-edge bg-panel p-4">
             <p className="text-xs font-semibold uppercase tracking-widest text-faded">
-              Players ({Object.keys(players).length})
+              {t("room.players", { n: Object.keys(players).length })}
             </p>
             <ul className="mt-2 space-y-1 text-sm">
               {Object.entries(players).map(([id, p]) => (
                 <li key={id}>
-                  {p.name} {p.host && <span className="text-gold">★ host</span>}
-                  {id === deviceId.current && <span className="text-faded"> (you)</span>}
+                  {p.name} {p.host && <span className="text-gold">{t("room.hostTag")}</span>}
+                  {id === deviceId.current && (
+                    <span className="text-faded">{t("room.youTag")}</span>
+                  )}
                 </li>
               ))}
             </ul>
@@ -592,7 +614,7 @@ export default function RoomPage() {
                   htmlFor="room-genre"
                   className="text-xs font-semibold uppercase tracking-widest text-faded"
                 >
-                  Battle genre
+                  {t("room.battleGenre")}
                 </label>
                 <select
                   id="room-genre"
@@ -600,10 +622,10 @@ export default function RoomPage() {
                   onChange={(e) => setGenre(e.target.value as PoolId)}
                   className="mt-2 w-full rounded-lg border border-edge bg-panel px-3 py-2.5 text-sm outline-none focus:border-gold"
                 >
-                  <option value="all">🎲 Everything — any genre</option>
+                  <option value="all">{t("room.everythingOption")}</option>
                   {GENRES.map((g) => (
                     <option key={g.id} value={g.id}>
-                      {g.emoji} {g.label}
+                      {g.emoji} {t(`genres.labels.${g.id}`)}
                     </option>
                   ))}
                 </select>
@@ -613,11 +635,11 @@ export default function RoomPage() {
                 onClick={startGame}
                 className="w-full rounded-lg bg-gold px-4 py-3 font-semibold text-ink"
               >
-                Start battle
+                {t("room.startBattle")}
               </button>
             </>
           ) : (
-            <p className="text-sm text-faded">Waiting for the host to start…</p>
+            <p className="text-sm text-faded">{t("room.waitingHost")}</p>
           )}
           {notice && <p className="text-sm text-lose">{notice}</p>}
         </div>
@@ -627,11 +649,13 @@ export default function RoomPage() {
         <div className="mt-4">
           <div className="flex items-center justify-between text-sm text-faded">
             <span>
-              Round {round.n}/{ROUNDS} ·{" "}
-              <span className="text-gold">{round.genreLabel ?? round.category}</span>
+              {t("room.roundOf", { n: round.n, total: ROUNDS })}{" "}
+              <span className="text-gold">
+                {round.genre ? t(`genres.labels.${round.genre}`) : round.genreLabel ?? round.category}
+              </span>
             </span>
             <span>
-              You: {(scores[deviceId.current]?.total ?? 0).toLocaleString()} pts
+              {t("room.yourPts", { n: (scores[deviceId.current]?.total ?? 0).toLocaleString() })}
             </span>
           </div>
 
@@ -650,7 +674,7 @@ export default function RoomPage() {
             <TimerBar
               deadline={hintTimer.deadline}
               duration={hintTimer.duration}
-              label={hintTimer.label}
+              label={hintTimer.final ? t("room.finalHint") : t("room.nextHintIn")}
             />
           )}
 
@@ -663,7 +687,7 @@ export default function RoomPage() {
                 lastHint={round.hints.length >= MAX_HINTS}
                 onGuess={(t) => void submitGuess(t)}
                 onPass={() => void giveUpRound()}
-                passLabel="Give up round"
+                passLabel={t("room.giveUpRound")}
                 nudge={nudge}
                 confirmPass
               />
@@ -685,8 +709,8 @@ export default function RoomPage() {
 
           {round.status === "won" && stage === "round" && (
             <p className="mt-4 rounded-xl border border-edge bg-panel p-4 text-center text-sm">
-              <span className="font-semibold text-win">Got it!</span> +
-              {(round.myScore ?? 0).toLocaleString()} pts — waiting for the others…
+              <span className="font-semibold text-win">{t("room.gotIt")}</span>{" "}
+              {t("room.gotItPts", { n: (round.myScore ?? 0).toLocaleString() })}
             </p>
           )}
 
@@ -694,8 +718,9 @@ export default function RoomPage() {
             <div className="mt-4 rounded-xl border border-edge bg-panel p-3 text-xs text-faded">
               {feed.map((f) => (
                 <p key={f.deviceId}>
-                  <span className="text-parchment">{f.name}</span> solved it in {f.hintsUsed} hint
-                  {f.hintsUsed === 1 ? "" : "s"} · {f.seconds}s · +{f.score}
+                  <span className="text-parchment">{f.name}</span>{" "}
+                  {f.hintsUsed === 1 ? t("room.solvedOne") : t("room.solvedMany", { n: f.hintsUsed })}{" "}
+                  · {f.seconds}s · +{f.score}
                 </p>
               ))}
             </div>
@@ -705,20 +730,28 @@ export default function RoomPage() {
             <div className="mt-4 space-y-3 animate-hint-in">
               {round.answer && (
                 <div className="rounded-xl border border-edge bg-panel p-4 text-center">
-                  <p className="text-xs uppercase tracking-widest text-faded">The answer was</p>
+                  <p className="text-xs uppercase tracking-widest text-faded">
+                    {t("room.answerWas")}
+                  </p>
                   <p className="mt-1 text-2xl font-bold text-gold">{round.answer.name}</p>
                   <p className="text-xs text-faded">{round.answer.era}</p>
                 </div>
               )}
               <div className="rounded-xl border border-edge bg-panel p-4">
-                <p className="text-xs font-semibold uppercase tracking-widest text-faded">Standings</p>
+                <p className="text-xs font-semibold uppercase tracking-widest text-faded">
+                  {t("room.standings")}
+                </p>
                 <ul className="mt-2 space-y-1 text-sm">
-                  {standings.length === 0 && <li className="text-faded">No points yet — tough one!</li>}
+                  {standings.length === 0 && (
+                    <li className="text-faded">{t("room.noPoints")}</li>
+                  )}
                   {standings.map((s, i) => (
                     <li key={s.id} className="flex justify-between">
                       <span>
                         {i + 1}. {s.name}
-                        {s.id === deviceId.current && <span className="text-faded"> (you)</span>}
+                        {s.id === deviceId.current && (
+                          <span className="text-faded">{t("room.youTag")}</span>
+                        )}
                       </span>
                       <span className="font-semibold">{s.total.toLocaleString()}</span>
                     </li>
@@ -726,7 +759,7 @@ export default function RoomPage() {
                 </ul>
               </div>
               <p className="text-center text-xs text-faded">
-                {round.n < ROUNDS ? "Next round starting…" : "Final results coming up…"}
+                {round.n < ROUNDS ? t("room.nextRound") : t("room.finalResults")}
               </p>
             </div>
           )}
@@ -735,11 +768,11 @@ export default function RoomPage() {
 
       {stage === "podium" && (
         <div className="mt-6 space-y-4 text-center animate-hint-in">
-          {hostLeft && <p className="text-sm text-lose">The host left — game over.</p>}
-          <h2 className="text-xl font-bold">Final standings</h2>
+          {hostLeft && <p className="text-sm text-lose">{t("room.hostLeftMsg")}</p>}
+          <h2 className="text-xl font-bold">{t("room.finalStandings")}</h2>
           <div className="rounded-xl border border-edge bg-panel p-4">
             {standings.length === 0 ? (
-              <p className="text-sm text-faded">Nobody scored. The legends win this time.</p>
+              <p className="text-sm text-faded">{t("room.nobodyScored")}</p>
             ) : (
               <ul className="space-y-2">
                 {standings.map((s, i) => (
@@ -747,7 +780,9 @@ export default function RoomPage() {
                     <span>
                       <span className="mr-2">{i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}.`}</span>
                       {s.name}
-                      {s.id === deviceId.current && <span className="text-faded"> (you)</span>}
+                      {s.id === deviceId.current && (
+                        <span className="text-faded">{t("room.youTag")}</span>
+                      )}
                     </span>
                     <span className="font-bold">{s.total.toLocaleString()}</span>
                   </li>
@@ -761,11 +796,11 @@ export default function RoomPage() {
               onClick={startGame}
               className="w-full rounded-lg bg-gold px-4 py-3 font-semibold text-ink"
             >
-              Play again with the same room
+              {t("room.playAgain")}
             </button>
           )}
           <Link href="/" className="inline-block text-sm text-gold underline">
-            Back to the daily challenges
+            {t("room.backToDaily")}
           </Link>
         </div>
       )}

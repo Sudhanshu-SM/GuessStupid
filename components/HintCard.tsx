@@ -1,3 +1,7 @@
+"use client";
+
+import { useT } from "@/components/i18n/LocaleProvider";
+
 interface Props {
   index: number;
   text: string;
@@ -16,6 +20,7 @@ const TILTS = ["-rotate-1", "rotate-1", "-rotate-[0.6deg]", "rotate-[1.4deg]", "
 
 /** One piece of evidence: a ruled index card pinned to the corkboard. */
 export default function HintCard({ index, text, latest }: Props) {
+  const t = useT();
   return (
     <div
       className={`paper-card rounded-sm pb-3 pl-10 pr-4 pt-4 ${TILTS[index % TILTS.length]} ${
@@ -32,11 +37,11 @@ export default function HintCard({ index, text, latest }: Props) {
           className="absolute -top-2 right-3 rotate-6 font-hand text-xl font-bold text-stamp"
           aria-hidden="true"
         >
-          new!
+          {t("hintCard.newTag")}
         </span>
       )}
       <p className="font-type text-[11px] uppercase tracking-[0.3em] text-stamp">
-        Evidence #{index + 1}
+        {t("hintCard.evidence", { n: index + 1 })}
       </p>
       <p className="font-type text-[15px] leading-[27px]">{text}</p>
     </div>

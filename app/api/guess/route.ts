@@ -6,7 +6,9 @@ import { DAILY_SLOTS, getDailyFigure } from "@/lib/server/daily";
 import { recordResultDb } from "@/lib/server/db";
 import { proximityFeedback } from "@/lib/server/proximity";
 import { signProgress, verifyProgress } from "@/lib/server/token";
+import { localizeFigure } from "@/content/i18n";
 import type { GuessResponse } from "@/types/game";
+import { parseLocale } from "@/types/i18n";
 
 export const runtime = "nodejs";
 
@@ -19,6 +21,8 @@ interface GuessRequestBody {
   slot?: number;
   /** Anonymous device id — lets us record today's result for global stats. */
   deviceId?: string;
+  /** UI language — hints and the answer bio come back localized. */
+  locale?: string;
 }
 
 export async function POST(req: NextRequest) {
@@ -35,7 +39,8 @@ export async function POST(req: NextRequest) {
   }
 
   const dateKey = utcDateKey();
-  const figure = getDailyFigure(dateKey, slot);
+  // Matching uses canonical names/aliases; only hints and bio are localized.
+  const figure = localizeFigure(getDailyFigure(dateKey, slot), parseLocale(body.locale));
   let wrong = verifyProgress(body.token, dateKey, slot);
 
   const answer = {

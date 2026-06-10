@@ -1,9 +1,11 @@
 import "server-only";
 import { poolOf } from "@/content";
+import { localizeFigure } from "@/content/i18n";
 import { LAUNCH_DATE_UTC } from "@/lib/config";
 import { epochDay, utcDateKey } from "@/lib/dates";
 import type { DailySetPublic, DailySlotPublic, Figure } from "@/types/game";
 import { GENRES, genreLabel, type GenreId } from "@/types/genres";
+import { DEFAULT_LOCALE, type Locale } from "@/types/i18n";
 
 export const DAILY_SLOTS = 5;
 
@@ -73,9 +75,13 @@ export function getPuzzleNumber(dateKey: string = utcDateKey()): number {
 }
 
 /** Public data for one slot — hint 1 only, never the answer. */
-export function getDailySlotPublic(dateKey: string, slot: number): DailySlotPublic {
+export function getDailySlotPublic(
+  dateKey: string,
+  slot: number,
+  locale: Locale = DEFAULT_LOCALE,
+): DailySlotPublic {
   const genre = getDailyGenre(dateKey, slot);
-  const figure = getDailyFigure(dateKey, slot);
+  const figure = localizeFigure(getDailyFigure(dateKey, slot), locale);
   return {
     slot,
     genre,
@@ -88,10 +94,15 @@ export function getDailySlotPublic(dateKey: string, slot: number): DailySlotPubl
 }
 
 /** The full daily set: five challenges, each from a different genre. */
-export function getDailySetPublic(dateKey: string = utcDateKey()): DailySetPublic {
+export function getDailySetPublic(
+  dateKey: string = utcDateKey(),
+  locale: Locale = DEFAULT_LOCALE,
+): DailySetPublic {
   return {
     puzzleNumber: getPuzzleNumber(dateKey),
     dateKey,
-    slots: Array.from({ length: DAILY_SLOTS }, (_, slot) => getDailySlotPublic(dateKey, slot)),
+    slots: Array.from({ length: DAILY_SLOTS }, (_, slot) =>
+      getDailySlotPublic(dateKey, slot, locale),
+    ),
   };
 }
