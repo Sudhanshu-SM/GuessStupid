@@ -45,6 +45,7 @@ export default function ChallengePage({ params, searchParams }: Props) {
       firstHint={figure.hints[0]}
       category={figure.category}
       genre={genreOfFigure(figure.id) ?? undefined}
+      image={figure.image}
       by={by}
       theirHints={theirHints}
     />

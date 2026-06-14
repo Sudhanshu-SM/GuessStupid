@@ -1,0 +1,31 @@
+<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A friendly half-humanoid robot seated in a capsule">
+  <defs>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#243049"/>
+      <stop offset="1" stop-color="#0f1626"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#cap)"/>
+  <ellipse cx="120" cy="210" rx="86" ry="20" fill="#0a0f1a"/>
+  <!-- stars -->
+  <g fill="#cfe0ff" opacity="0.8">
+    <circle cx="40" cy="44" r="2"/><circle cx="196" cy="56" r="2.5"/><circle cx="64" cy="92" r="1.6"/><circle cx="180" cy="110" r="1.8"/>
+  </g>
+  <!-- torso (no legs - half humanoid) -->
+  <path d="M90 150 q30 -28 60 0 l-6 50 l-48 0 z" fill="#d7dde6" stroke="#9aa6b6" stroke-width="2"/>
+  <rect x="108" y="160" width="24" height="26" rx="5" fill="#2e7d6b"/>
+  <!-- arms -->
+  <rect x="74" y="150" width="14" height="50" rx="7" fill="#c2ccd9"/>
+  <rect x="152" y="150" width="14" height="50" rx="7" fill="#c2ccd9"/>
+  <!-- neck -->
+  <rect x="113" y="120" width="14" height="18" fill="#aab4c2"/>
+  <!-- head -->
+  <rect x="88" y="74" width="64" height="52" rx="16" fill="#eef2f7" stroke="#9aa6b6" stroke-width="2"/>
+  <rect x="100" y="92" width="40" height="18" rx="9" fill="#10212f"/>
+  <circle cx="112" cy="101" r="4.5" fill="#46e0c0"/>
+  <circle cx="128" cy="101" r="4.5" fill="#46e0c0"/>
+  <path d="M108 116 q12 8 24 0" fill="none" stroke="#46e0c0" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- antenna -->
+  <line x1="120" y1="74" x2="120" y2="60" stroke="#9aa6b6" stroke-width="3"/>
+  <circle cx="120" cy="56" r="5" fill="#ffd24d"/>
+</svg>

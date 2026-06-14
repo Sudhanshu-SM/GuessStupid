@@ -1,4 +1,4 @@
-import type { Category, GuessFeedback, GuessStatus } from "@/types/game";
+import type { Category, FigureImage, GuessFeedback, GuessStatus } from "@/types/game";
 import type { GenreId } from "@/types/genres";
 
 export interface RoundAnswer {
@@ -15,6 +15,8 @@ export interface RoundNewResponse {
   category: Category;
   genre: GenreId;
   genreLabel: string;
+  /** Optional visual clue shown with the case. */
+  image?: FigureImage;
 }
 
 export interface RoundHintResponse {

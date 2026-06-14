@@ -295,6 +295,7 @@ const en = {
       superheroes: "Superheroes & Comics",
       "video-games": "Video Games & Characters",
       "brands-logos": "Brands & Logos",
+      "hot-topics": "Hot Topics",
     },
     blurbs: {
       "famous-people": "Legends of history — scientists, leaders, artists.",
@@ -318,6 +319,7 @@ const en = {
       superheroes: "Caped crusaders and masked heroes of Marvel and DC.",
       "video-games": "Legendary games and the characters who star in them.",
       "brands-logos": "Guess the brand behind the logo, slogan, or origin story.",
+      "hot-topics": "This year's biggest moments — cricket, cinema, OTT, and memes.",
     },
   },
 } as const;

@@ -295,6 +295,7 @@ const es: Messages = {
       superheroes: "Superhéroes y Cómics",
       "video-games": "Videojuegos y Personajes",
       "brands-logos": "Marcas y Logos",
+      "hot-topics": "Tendencias",
     },
     blurbs: {
       "famous-people": "Leyendas de la historia: científicos, líderes, artistas.",
@@ -318,6 +319,7 @@ const es: Messages = {
       superheroes: "Cruzados con capa y héroes enmascarados de Marvel y DC.",
       "video-games": "Juegos legendarios y los personajes que los protagonizan.",
       "brands-logos": "Adivina la marca detrás del logo, el eslogan o su historia de origen.",
+      "hot-topics": "Los grandes momentos del año: críquet, cine, OTT y memes.",
     },
   },
 };

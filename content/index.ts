@@ -14,6 +14,7 @@ import { FAMOUS_PEOPLE } from "./genres/famous-people";
 import { FAMOUS_PLACES } from "./genres/famous-places";
 import { HINDI_SONGS } from "./genres/hindi-songs";
 import { HOLLYWOOD_ACTORS } from "./genres/hollywood-actors";
+import { HOT_TOPICS } from "./genres/hot-topics";
 import { HOLLYWOOD_MOVIES } from "./genres/hollywood-movies";
 import { INDIAN_MYTHOLOGY } from "./genres/indian-mythology";
 import { INDIAN_SOAPS } from "./genres/indian-soaps";
@@ -49,6 +50,7 @@ export const POOLS: Record<GenreId, Figure[]> = {
   superheroes: SUPERHEROES,
   "video-games": VIDEO_GAMES,
   "brands-logos": BRANDS_LOGOS,
+  "hot-topics": HOT_TOPICS,
 };
 
 export function poolOf(genre: GenreId): Figure[] {

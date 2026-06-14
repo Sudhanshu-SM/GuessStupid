@@ -7,6 +7,7 @@ import RoundBoard, { type FinishedInfo } from "@/components/RoundBoard";
 import UnlockToast from "@/components/UnlockToast";
 import { awardEvent, type AchievementDef } from "@/lib/achievements";
 import { sendRoundAction } from "@/lib/roundClient";
+import type { FigureImage } from "@/types/game";
 
 interface Props {
   token: string;
@@ -14,13 +15,15 @@ interface Props {
   category: string;
   /** Genre id — scopes the guess autocomplete. */
   genre?: string;
+  /** Optional visual clue shown with the case. */
+  image?: FigureImage;
   /** Challenger's display name, if the link carried one. */
   by?: string;
   /** Challenger's hint count (1–5), if carried. 0 = challenger failed. */
   theirHints?: number;
 }
 
-export default function ChallengePlay({ token, firstHint, category, genre, by, theirHints }: Props) {
+export default function ChallengePlay({ token, firstHint, category, genre, image, by, theirHints }: Props) {
   const { locale, t } = useLocale();
   const [copied, setCopied] = useState(false);
   const [unlocks, setUnlocks] = useState<AchievementDef[]>([]);
@@ -95,6 +98,7 @@ export default function ChallengePlay({ token, firstHint, category, genre, by, t
           firstHint={hints[0]}
           category={category}
           genre={genre}
+          image={image}
           initialToken={token}
           send={sendRoundAction}
           onFinish={onFinish}

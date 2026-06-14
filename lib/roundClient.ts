@@ -1,6 +1,7 @@
 import { MAX_HINTS } from "@/lib/config";
 import { getStoredLocale } from "@/lib/locale";
 import type { BoardAction, BoardResult } from "@/components/RoundBoard";
+import type { FigureImage } from "@/types/game";
 import type { GenreId } from "@/types/genres";
 import type { RoundGuessResponse, RoundHintResponse } from "@/types/round";
 
@@ -44,6 +45,7 @@ export interface NewRound {
   category: string;
   genre: GenreId;
   genreLabel: string;
+  image?: FigureImage;
 }
 
 export async function startRound(genre: string, excludeId?: string): Promise<NewRound> {

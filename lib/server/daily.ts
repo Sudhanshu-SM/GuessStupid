@@ -90,6 +90,7 @@ export function getDailySlotPublic(
     dateKey,
     firstHint: figure.hints[0],
     category: figure.category,
+    image: figure.image,
   };
 }
 

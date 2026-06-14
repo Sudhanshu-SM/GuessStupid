@@ -43,6 +43,7 @@ export async function POST(req: NextRequest) {
     category: figure.category,
     genre,
     genreLabel: genreLabel(genre),
+    image: figure.image,
     maxHints: MAX_HINTS,
   };
   return NextResponse.json(res);

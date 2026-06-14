@@ -1,0 +1,12 @@
+<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The numbers six and seven on a torn poster with a wavering hand">
+  <rect width="240" height="240" fill="#f3ead2"/>
+  <!-- torn poster -->
+  <path d="M28 40 l184 -6 l6 150 l-30 8 l-26 -8 l-30 10 l-28 -8 l-26 8 l-30 -6 z" fill="#fffaf0" stroke="#cbb98c" stroke-width="2"/>
+  <text x="118" y="135" font-family="Arial Black, Arial, sans-serif" font-size="92" font-weight="900" text-anchor="middle" fill="#c62f23">6–7</text>
+  <!-- wavering hand -->
+  <g transform="translate(120 188)">
+    <path d="M-22 0 q22 -16 44 0" fill="none" stroke="#7a5a23" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-30 -4 l8 8 M30 4 l8 -8" stroke="#7a5a23" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="0" cy="2" r="9" fill="#e8c39a" stroke="#7a5a23" stroke-width="2"/>
+  </g>
+</svg>

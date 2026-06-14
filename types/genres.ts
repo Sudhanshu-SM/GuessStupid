@@ -24,7 +24,8 @@ export type GenreId =
   | "american-tv"
   | "superheroes"
   | "video-games"
-  | "brands-logos";
+  | "brands-logos"
+  | "hot-topics";
 
 export interface GenreDef {
   id: GenreId;
@@ -56,6 +57,7 @@ export const GENRES: GenreDef[] = [
   { id: "superheroes", label: "Superheroes & Comics", emoji: "🦸", blurb: "Caped crusaders and masked heroes of Marvel and DC." },
   { id: "video-games", label: "Video Games & Characters", emoji: "🎮", blurb: "Legendary games and the characters who star in them." },
   { id: "brands-logos", label: "Brands & Logos", emoji: "🏷️", blurb: "Guess the brand behind the logo, slogan, or origin story." },
+  { id: "hot-topics", label: "Hot Topics", emoji: "🔥", blurb: "This year's biggest moments — cricket, cinema, OTT, and memes." },
 ];
 
 export const GENRE_IDS: GenreId[] = GENRES.map((g) => g.id);

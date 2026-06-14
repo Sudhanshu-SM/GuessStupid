@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import CaseImage from "@/components/CaseImage";
 import Confetti from "@/components/Confetti";
 import GuessBox from "@/components/GuessBox";
 import HintCard, { PIN_POSITIONS } from "@/components/HintCard";
@@ -9,7 +10,7 @@ import { useT } from "@/components/i18n/LocaleProvider";
 import ProximityChips from "@/components/ProximityChips";
 import { MAX_HINTS } from "@/lib/config";
 import { normalizeName } from "@/lib/match";
-import type { GuessFeedback, GuessStatus } from "@/types/game";
+import type { FigureImage, GuessFeedback, GuessStatus } from "@/types/game";
 
 /**
  * Generic hint-and-guess board used by Solo Play and challenge links.
@@ -53,6 +54,8 @@ interface Props {
   category: string;
   /** Genre id — scopes the guess autocomplete to the round's genre. */
   genre?: string;
+  /** Optional visual clue shown above the hints. */
+  image?: FigureImage;
   initialToken?: string;
   send: (action: BoardAction, token: string | undefined, hintsUsed: number) => Promise<BoardResult>;
   /** Extra content rendered under the result card (play-again buttons, comparisons…). */
@@ -65,6 +68,7 @@ export default function RoundBoard({
   firstHint,
   category,
   genre,
+  image,
   initialToken,
   send,
   resultExtra,
@@ -151,6 +155,8 @@ export default function RoundBoard({
       <p className="mt-2 text-center font-type text-xs uppercase tracking-[0.25em] text-faded">
         {t("game.subjectClass")} <span className="capitalize text-gold">{category}</span>
       </p>
+
+      {!done && <CaseImage image={image} />}
 
       <section className="relative mt-5" aria-label={t("game.hintsAria")} aria-live="polite">
         {hints.length > 1 && (

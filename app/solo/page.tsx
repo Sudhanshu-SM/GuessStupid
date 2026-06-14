@@ -154,6 +154,7 @@ export default function SoloPage() {
           firstHint={round.hint}
           category={round.category}
           genre={round.genre}
+          image={round.image}
           initialToken={round.token}
           send={(action, token, hintsUsed) => {
             const result = sendRoundAction(action, token, hintsUsed);

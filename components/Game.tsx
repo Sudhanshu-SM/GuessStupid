@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import CaseImage from "@/components/CaseImage";
 import GuessBox from "@/components/GuessBox";
 import HintCard, { PIN_POSITIONS } from "@/components/HintCard";
 import HintPips from "@/components/HintPips";
@@ -184,6 +185,8 @@ export default function Game({ puzzle, onBack, onStateChange }: Props) {
         {t("game.subjectClass")}{" "}
         <span className="capitalize text-gold">{puzzle.category.replace(/-/g, " ")}</span>
       </p>
+
+      {!finished && <CaseImage image={puzzle.image} />}
 
       <section className="relative mt-5" aria-label={t("game.hintsAria")} aria-live="polite">
         {/* Red string connecting the evidence pins (peeks out between cards). */}

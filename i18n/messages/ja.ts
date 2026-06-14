@@ -295,6 +295,7 @@ const ja: Messages = {
       superheroes: "スーパーヒーロー＆コミック",
       "video-games": "ビデオゲーム＆キャラクター",
       "brands-logos": "ブランド＆ロゴ",
+      "hot-topics": "ホットトピック",
     },
     blurbs: {
       "famous-people": "歴史に名を刻んだ伝説たち — 科学者、指導者、芸術家。",
@@ -318,6 +319,7 @@ const ja: Messages = {
       superheroes: "マーベルとDC、マントの戦士と仮面のヒーローたち。",
       "video-games": "伝説のゲームと、その主役キャラクターたち。",
       "brands-logos": "ロゴ、スローガン、創業秘話からブランドを当てよう。",
+      "hot-topics": "今年最大の話題 — クリケット、映画、OTT、ミーム。",
     },
   },
 };

@@ -18,6 +18,18 @@ export type Region =
   | "Oceania"
   | "Global";
 
+/**
+ * Optional visual clue shown with the case. It's part of the puzzle (safe to
+ * send to the client), never the answer reveal. Use stylised / partial art so
+ * the picture hints without giving the answer away outright.
+ */
+export interface FigureImage {
+  /** Path under /public, e.g. "/clues/hot-topics/six-seven.svg". */
+  src: string;
+  /** Accessible description — must NOT name or spell out the answer. */
+  alt: string;
+}
+
 /** A guessable subject — a person, movie, place, incident, character, or song. */
 export interface Figure {
   /** Stable slug, never reused. */
@@ -34,6 +46,8 @@ export interface Figure {
   difficulty: 1 | 2 | 3;
   /** Optional tags, e.g. "india". */
   tags?: string[];
+  /** Optional visual clue shown alongside the hints. */
+  image?: FigureImage;
   /** Exactly 5 hints, vague → precise (see PLAN.md hint ladder). */
   hints: [string, string, string, string, string];
   /** One-line bio for the answer reveal. */
@@ -51,6 +65,8 @@ export interface DailySlotPublic {
   dateKey: string; // YYYY-MM-DD (UTC)
   firstHint: string;
   category: Category;
+  /** Optional visual clue for this challenge. */
+  image?: FigureImage;
 }
 
 /** The full daily set: five challenges, each from a different genre. */

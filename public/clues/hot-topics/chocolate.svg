@@ -1,0 +1,28 @@
+<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A four-fingered wafer chocolate bar with one finger snapped off">
+  <rect width="240" height="240" fill="#efe2d0"/>
+  <defs>
+    <linearGradient id="choc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7b4a24"/>
+      <stop offset="1" stop-color="#5a3417"/>
+    </linearGradient>
+  </defs>
+  <!-- base slab -->
+  <rect x="44" y="70" width="152" height="44" rx="6" fill="url(#choc)" transform="rotate(-6 120 92)"/>
+  <!-- four fingers, one snapped -->
+  <g transform="rotate(-6 120 120)">
+    <rect x="52" y="92" width="30" height="92" rx="6" fill="url(#choc)" stroke="#3f240f" stroke-width="2"/>
+    <rect x="86" y="92" width="30" height="92" rx="6" fill="url(#choc)" stroke="#3f240f" stroke-width="2"/>
+    <rect x="120" y="92" width="30" height="92" rx="6" fill="url(#choc)" stroke="#3f240f" stroke-width="2"/>
+    <!-- snapped finger: shorter, broken top, with wafer layers -->
+    <rect x="154" y="120" width="30" height="64" rx="6" fill="url(#choc)" stroke="#3f240f" stroke-width="2"/>
+    <path d="M154 122 l6 -6 l6 6 l6 -6 l6 6 l6 -6 v8 h-36 z" fill="#caa46e"/>
+    <rect x="156" y="132" width="26" height="4" fill="#e7cda0"/>
+    <rect x="156" y="140" width="26" height="4" fill="#e7cda0"/>
+  </g>
+  <!-- broken-off piece -->
+  <g transform="rotate(14 196 96)">
+    <rect x="182" y="74" width="28" height="40" rx="6" fill="url(#choc)" stroke="#3f240f" stroke-width="2"/>
+    <rect x="184" y="82" width="24" height="4" fill="#e7cda0"/>
+    <rect x="184" y="90" width="24" height="4" fill="#e7cda0"/>
+  </g>
+</svg>
