@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { GAME_NAME, GAME_TAGLINE } from "@/lib/config";
 
 export const runtime = "edge";
-export const alt = `${GAME_NAME} — daily historical figure guessing game`;
+export const alt = `${GAME_NAME} — daily guessing game`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -32,7 +32,7 @@ export default function Image() {
           justifyContent: "center",
           backgroundColor: "#16100b",
           backgroundImage:
-            "radial-gradient(900px 500px at 50% -10%, rgba(255,214,150,0.12), transparent 70%)",
+            "radial-gradient(circle at 50% -10%, rgba(255,214,150,0.12), transparent 70%)",
         }}
       >
         {/* The paper dossier */}
@@ -103,7 +103,7 @@ export default function Image() {
               textTransform: "uppercase",
             }}
           >
-            ★ Classified ★
+            Classified
           </div>
           <div
             style={{

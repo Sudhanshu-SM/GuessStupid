@@ -25,10 +25,10 @@ const hand = Caveat({
 export const metadata: Metadata = {
   metadataBase: new URL(GAME_URL),
   title: {
-    default: `${GAME_NAME} — Daily Historical Figure Guessing Game`,
+    default: `${GAME_NAME} — Daily Guessing Game`,
     template: `%s — ${GAME_NAME}`,
   },
-  description: `${GAME_TAGLINE} A free Wordle-style daily history game: guess the famous historical figure from five progressive hints. Solo streaks, challenges, and live multiplayer.`,
+  description: `${GAME_TAGLINE} Free Wordle-style daily guessing games: movies, actors, famous people, places, songs and more, five progressive hints each. Solo streaks, challenges, and live multiplayer.`,
   openGraph: {
     title: GAME_NAME,
     description: GAME_TAGLINE,
